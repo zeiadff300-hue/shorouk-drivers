@@ -97,12 +97,16 @@ details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;alig
 .alarm-banner{background:var(--accent);color:var(--accent-ink);border:2px solid var(--ink);border-radius:var(--radius);padding:14px 16px}
 .reciter-badge{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--hdr);padding:5px 10px;border-radius:8px;font-size:13px;font-weight:700;margin-bottom:8px}
 .install-box{background:var(--soft);border:1.5px dashed var(--hdr);border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.gcard{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:center}
+.gcard svg{display:block;width:100%;height:78px}
+.gcard span{display:block;padding:6px 4px;font-size:12px;font-weight:700;color:var(--ink)}
 @media print{.tabbar,.btn,.seg,.foot,.alarm-banner,.install-box{display:none!important}body{padding-bottom:0;background:#fff}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script id="state" type="application/json">{"v":1,"updated":"2026-12-12","drivers":[{"id":"demo","name":"سواق تجربة (مثال)","blob":{"s":"MkVtsTrboMP3oCeFb4eC2g==","i":"mMbbe6JgJz66mWzv","c":"0pBMNUePvOXFk32Q/8OjOJRI5Q/qPrCu7ngTNRVnSKXVaeZtcZ84Fci04qgY5/XJvfUdSr3y+zHjsX4Wg56+/xc+GVk+FXHk4QiMfxlpCDQdRdaq2X/dzXKmthcMDsWdWeV4HNrU1Y6zXW6WXH6WAZjIKSiVhck3w/AJ7Jd2boQMcgKJ6o5eWixcXERc+/8ydJeZRxhPCyqFCDj3jJCExwkf8tMj6YEQ+PZ9TojDfwxGruIPfeNGWnfg6yyarRQLuTZCXsqrXnIUDuZO+IGbc3op8VFCkNd4eSEuYDZxUFf2PRDf3c78g/TzTY2pC/8iiBzPcKijsct+PT/Zma5hE6iUZXkrz0p/a524ycTB6GZzPRdyTIae9qInmVxvldaHfkwbA+zGibYVEIs20ghBHRQRxRk69yP4wul9VhoYzdS9es78oLqobY4kXHfNdQlWUpbRhvtgzEVoiYMS5WNOp4+V0b7Uk++1Fl1f0OXdFqPWEsIO/UbRNVRr+yOT7BoScZV1NKm2UofIJ+BxO2OgzcZbMYHNbN65tPBPs7pYbzr80nyu9DQA/tb/pR7WvgzOMeJ6frVQ/+hbvMG9T+8EDcrGd+bKGRincBRhYnjTxVN6agFMd569W5FAlA8SEG1umBub2kXgqiv57BJdvGs2ChSymSbrW1NOlqtCIrUix2tP5Dx+M1wqyj4Ul4MSt3Yu2CwhE4ZsmwqhZBZpRHUr"}}],"owner":{"s":"IJb8ErLYrkK4//G2qyK5GQ==","i":"dZv757Upn2sVv/uZ","c":"UKAxzZ7Li7EcjGKRTiqmdS5f+SyK5WgMGZALRUxqlybXFQvZ7CiEtYwMJ4nJqFm2fftcqP8D4hHs90GNfX+lpG3jrncSbOk8JUWE1UsRbz1b4N2mfLe33XxirOlKtif8CVFFts87hlaFfCj6h5GajPkCRmF4cMC8KiTe6mmb4WvDN020XGFqaNZW60D2ob0pyhtLFa/JS7dKuy4vJ2dxV9VXFq/OXvWk98ISSIZ1NrgLOiHkU+4DOmCVvM3njO2fcOxRWYOgaKAVQH/mBU7axzagtI2OGkoE2JLtHRoX/ZxgFS/MBltC+P4DNkz5LMh+9XJNrKHeSG4CNPz6AlonFcNgwO0E5CnkdKvrBn8ul/VnlFek8OvcF0xy663vgB2EsqaEpFQIw3YiNLmCJ/CmWHrG7q4BXuXuaHi4ryskz5745H8Y7sl+2BrHalrMxqCMbAEfiZDzExD210y8/Wi7NALH8IqFmrRyw6Qy9qDNJszliprcYWe4tUP7cKPRE936AuKXZbHdl4805yCLecDvJnwf9/bPrEYrn7wYQFd2kcImm2H+oJao6mq5LTti1d+Yyge2nvVrzm40hJMfKQoJVFzUS9DTxrRepYH9jncRN64h5xHc6gIUkPG0+IQPMWY1TMrTnpInfkmTL71vMB4Ahg9eMevpMUeKot/WWa1LTG14oqHfIJgwb40mNM3D6UIF2jFJvuRH/b2qbQqUJ0clYzcfAn27BUJncQ1smG+5VnaRQkMjLQiWHbpzJnPEZtNUkJUlu9CmQDksd/uB05FZPEK8xeOuzrSxcoSNUZE3xPzZB4C0xNCPJ+s6I3pMh7J2"}}</script>
+<script id="state" type="application/json">{"v":1,"updated":"2026-12-12","drivers":[{"id":"demo","name":"سواق تجربة (مثال)","blob":{"s":"xLqccH7LOYBERbPwEUcrzA==","i":"gZsufrpi2LvE9eSp","c":"Cg5XZyWoTUVqDPmlRb151wLRnPtDnj4+cp6OAiRUoU3ezg5VaYJGV4K0eehpwcnaeVfCxKQINaYfstesu+kKNYwEZtXESZ6kdE/rOmGKDhvMfatuGDq5++NClbILDl9bzHo18TlwiBibSL6paIXpW5Fqt/V/IejzwA9iuwx5i4nZ9DVvlwWB6P4nEuOf3SH/iju7eoldKVYj9A2c5Ci8IHyziKVu/rI3ISIen9ZEWzB5iEmKrAJmg6tdRTqQLOmpas8ZX70VWg+J8orUSLTXg2elT6BWuiq/dKidQenC0n8rzd6rDRiSU9eMsNXjIJoK5l6v9ItWznlPwwIyNshh0KS2T52JdFzFdZS3tntxNYGjVW6V61/tkCIc4mj4ZjEO7w=="}}],"owner":{"s":"zfC27yS7yo52ffIexZGq8w==","i":"bogaJUzesy2H0LVS","c":"JJo7CrrstX8tzg2ebxVRWTyoN2A5U1GSUut9VvAEC5aHvdzPXGMbaRab3df57MP1py2laRpkkWiAq8BrhDX9e42ZJMOXk3OCRhxTmo0rYJrc9HcqnXpDD6/YYTODykjE8Gwcodc/85qr8S8wFoZ8/X+W9e/tDUs6KSMA+aAVQID48IZ7ql8ldSE3XClQUFPffX9sibKcVnNeWnp4jWxn2o+mYsK++x7D9laErqsQwRDMOYfG79ujsgS1wEOY/g6JjkPahAy71vqvjLemwKbIQWok881ZQWrFHeQFLgnthMKGqMYG4ROO8u2/iLkm56E2M8kqw+NKY6UHso/dPyH8n67pCzYvA3PcHs2FGLeADZIoE07XIHadZes/71E/yBRf1V5PzOUDF6uUidtbi7J/1GygF3D9RBnRf1sfuDSXUD65PbVb8gfhc4ntC2+H6WU/+Mb1p2Yk3qO1b6NrVIrgQPIgpW+3Vxw4+w7vbjJstikc8Q=="}}</script>
 <script id="appjs">
 (function(){
 'use strict';
@@ -154,15 +158,10 @@ window.addEventListener('appinstalled',()=>{
   render();
 });
 
-function utf8ToB64(str){
-  const bytes=E8.encode(str);
-  return b64(bytes);
-}
-
 function setupPWA(){
   try{
     const iconSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#1f3864"/><circle cx="96" cy="96" r="62" fill="#e9a21b"/><text x="96" y="122" text-anchor="middle" font-family="Arial,sans-serif" font-size="78" font-weight="bold" fill="#1f3864">ش</text></svg>';
-    const iconUrl='data:image/svg+xml;base64,'+utf8ToB64(iconSvg);
+    const iconUrl='data:image/svg+xml;base64,'+b64(E8.encode(iconSvg));
     const linkIcon=document.createElement('link');
     linkIcon.rel='icon';
     linkIcon.href=iconUrl;
@@ -331,6 +330,51 @@ function calc(p){const c={p:0,h:0,a:0,l:0};p.att.forEach(x=>{if(c[x.s]!=null)c[x
  const earned=p.rate*(c.p+c.h/2+(p.leavePaid?c.l:0));const adj=sum(p.adj),pay=sum(p.pay);return{c,earned,adj,pay,bal:earned+adj-pay}}
 function monthCounts(p,m){const c={p:0,h:0,a:0,l:0};p.att.filter(x=>x.d.startsWith(m)).forEach(x=>{if(c[x.s]!=null)c[x.s]++});return c}
 
+function contractingGallery(){
+  return `<section class="card">
+    <h2>معدات وأعمال المقاولات</h2>
+    <div class="gallery">
+      <div class="gcard">
+        <svg viewBox="0 0 160 80" aria-hidden="true">
+          <rect width="160" height="80" fill="#1f3864"/>
+          <rect x="0" y="62" width="160" height="18" fill="#3a4c6e"/>
+          <rect x="44" y="34" width="44" height="22" rx="4" fill="#e9a21b"/>
+          <rect x="74" y="24" width="14" height="14" rx="2" fill="#ffd166"/>
+          <path d="M44 44 L18 22 L12 34 L34 50" fill="none" stroke="#e9a21b" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="52" cy="58" r="7" fill="#14213d" stroke="#fff" stroke-width="2"/>
+          <circle cx="80" cy="58" r="7" fill="#14213d" stroke="#fff" stroke-width="2"/>
+        </svg>
+        <span>حفارات ولوادر</span>
+      </div>
+      <div class="gcard">
+        <svg viewBox="0 0 160 80" aria-hidden="true">
+          <rect width="160" height="80" fill="#16284a"/>
+          <rect x="0" y="62" width="160" height="18" fill="#2d3e5e"/>
+          <path d="M22 46 L76 46 L86 24 L32 24 Z" fill="#e9a21b"/>
+          <rect x="78" y="34" width="34" height="20" rx="3" fill="#f4f6fa"/>
+          <rect x="96" y="38" width="12" height="9" rx="1.5" fill="#1f3864"/>
+          <circle cx="38" cy="57" r="7" fill="#0d1426" stroke="#e9a21b" stroke-width="2"/>
+          <circle cx="64" cy="57" r="7" fill="#0d1426" stroke="#e9a21b" stroke-width="2"/>
+          <circle cx="98" cy="57" r="7" fill="#0d1426" stroke="#e9a21b" stroke-width="2"/>
+        </svg>
+        <span>قلابات ونقل ثقيل</span>
+      </div>
+      <div class="gcard">
+        <svg viewBox="0 0 160 80" aria-hidden="true">
+          <rect width="160" height="80" fill="#1f3864"/>
+          <rect x="0" y="62" width="160" height="18" fill="#3a4c6e"/>
+          <polygon points="35,62 55,22 75,62" fill="#e9a21b"/>
+          <line x1="42" y1="48" x2="68" y2="48" stroke="#1f3864" stroke-width="3"/>
+          <rect x="86" y="36" width="38" height="26" fill="#9fb3d9"/>
+          <rect x="92" y="42" width="9" height="9" fill="#1f3864"/>
+          <rect x="108" y="42" width="9" height="9" fill="#1f3864"/>
+        </svg>
+        <span>مواقع وإنشاءات</span>
+      </div>
+    </div>
+  </section>`;
+}
+
 function alarmBanner(){
   if(!alarmRinging)return '';
   return `<section class="alarm-banner" role="alert">
@@ -356,7 +400,7 @@ function loginCard(){
  <form id="lf" autocomplete="off"><label for="lname">الاسم</label><select id="lname">${opts||'<option value="">لسه مفيش سواقين</option>'}</select>
  <label for="lpin">الرقم السري</label><input id="lpin" type="password" inputmode="numeric" autocomplete="off" placeholder="الرقم السري">
  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="lrem" type="checkbox" checked style="width:20px;min-height:20px"> افتكرني على الموبايل ده</label>
- <div class="err" id="lerr" role="alert">${esc(loginErr)}</div><button class="btn" type="submit">دخول</button></form></section>`+installCard()}
+ <div class="err" id="lerr" role="alert">${esc(loginErr)}</div><button class="btn" type="submit">دخول</button></form></section>`+contractingGallery()+installCard()}
 function foot(){return `<div class="foot">إدارة التطبيق: <span dir="ltr">${ADMIN_PHONE}</span> · <a href="#admin">لوحة الإدارة</a></div>`}
 
 const DTABS=[['home','حسابي','home'],['log','السجل','log'],['req','طلب','req'],['dua','أذكار','dua'],['contact','تواصل','tel']];
@@ -376,7 +420,7 @@ function pHome(){
  return `<section class="hero ${t.bal<0?'neg':''}"><div class="lbl">${t.bal<0?'عليك للشركة':'المتبقي ليك عند الشركة'}</div><div class="big">${money(Math.abs(t.bal))}<span>جنيه</span></div><div class="lbl" style="margin-top:6px">آخر تحديث: ${esc(S.updated||'2026-12-12')}</div></section>
  <div class="tiles"><div class="tile"><b>${money(t.earned+t.adj)}</b><span>إجمالي مستحقك</span></div><div class="tile"><b>${money(t.pay)}</b><span>اللي وصلك</span></div><div class="tile"><b>${money(p.rate)}</b><span>اليومية</span></div></div>
  <section class="card"><h2>الشهر ده</h2><div class="chips"><span class="chip s-p">حضور ${mc.p}</span><span class="chip s-h">نص يوم ${mc.h}</span><span class="chip s-a">غياب ${mc.a}</span><span class="chip s-l">إجازة ${mc.l}</span></div>
- <p class="muted" style="margin:10px 0 0">الإجازة ${p.leavePaid?'بأجر':'بدون أجر'}. نص اليوم بيتحسب نص يومية.</p></section>`+installCard()+`
+ <p class="muted" style="margin:10px 0 0">الإجازة ${p.leavePaid?'بأجر':'بدون أجر'}. نص اليوم بيتحسب نص يومية.</p></section>`+contractingGallery()+installCard()+`
  <button class="btn alt" onclick="window.print()">طباعة / حفظ كشف الحساب PDF</button>
  <button class="btn alt" data-act="logout">خروج من الحساب</button>`}
 function monthLabel(m){const [y,mo]=m.split('-');return ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+mo-1]+' '+y}
@@ -469,7 +513,7 @@ function pDua(){
  <p class="muted" style="text-align:center;margin:0">اضغط "استماع" لتشغيل التلاوة أو الذكر صوتيًا.</p>`}
 function pContact(){
  return `<section class="card"><h2>للاستفسار والتواصل مع الشركة</h2><p class="muted" style="margin:0">اتصل أو ابعت واتساب لأي استفسار عن حسابك أو الشغل أو إدارة التطبيق.</p></section>`+
- CONTACTS.map(c=>`<section class="card"><h3>${esc(c.name)} · ${esc(c.role)}</h3><div class="num" dir="ltr">${c.phone}</div><div class="who"><a class="btn gold" href="tel:${c.phone}">اتصال</a><a class="btn wa" target="_blank" rel="noopener" href="${waLink(c.phone)}">واتساب</a><button class="btn alt" data-act="copy" data-v="${c.phone}">نسخ الرقم</button></div></section>`).join('');
+ CONTACTS.map(c=>`<section class="card"><h3>${esc(c.name)} · ${esc(c.role)}</h3><div class="num" dir="ltr">${c.phone}</div><div class="who"><a class="btn gold" href="tel:${c.phone}">اتصال</a><a class="btn wa" target="_blank" rel="noopener" href="${waLink(c.phone)}">واتساب</a><button class="btn alt" data-act="copy" data-v="${c.phone}">نسخ الرقم</button></div></section>`).join('')+contractingGallery();
 }
 
 const OTABS=[['today','حضور اليوم','log'],['drivers','السواقين','users'],['pay','فلوس','cash'],['set','إعدادات','cog']];
@@ -495,7 +539,7 @@ function oDetail(){
  const lst=(k,title)=>{const r=d[k].map((x,i)=>({x,i})).sort((a,b)=>a.x.d<b.x.d?1:-1).slice(0,12);return `<section class="card"><h3>${title} (آخر ${r.length})</h3><div class="list">${r.map(({x,i})=>`<div class="li"><div><b>${fd(x.d)}</b><div class="n">${k==='att'?ST[x.s][0]:money(x.a)}${x.n?' - '+esc(x.n):''}</div></div><button class="x" data-act="del" data-k="${k}" data-i="${i}" aria-label="حذف">✕</button></div>`).join('')||'<p class="muted">فاضي</p>'}</div></section>`};
  return `<button class="btn alt sm" data-act="back">‹ رجوع</button>
  <section class="card"><div class="row"><h2 style="margin:0">${esc(d.name)}</h2><b class="amt">${money(t.bal)}</b></div><p class="muted" style="margin:4px 0 0">مستحق ${money(t.earned+t.adj)} - واصل ${money(t.pay)}</p></section>
- <section class="card"><h2>بيانات السواق</h2><label for="en">الاسم</label><input id="en" value="${esc(d.name)}"><label for="ep">الرقم السري</label><input id="ep" value="${esc(d.pin)}" inputmode="numeric" maxlength="6"><label for="er">اليومية</label><input id="er" type="number" value="${d.rate}">
+ <section class="card"><h2>بيانات السواق</h2><label for="en">الاسم</label><input id="en" value="${esc(d.name)}"><label for="ep">الرقم السري</label><input id="ep" value="${esc(d.pin||'')}" inputmode="numeric" maxlength="6"><label for="er">اليومية</label><input id="er" type="number" value="${d.rate}">
  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="el" type="checkbox" ${d.leavePaid?'checked':''} style="width:20px;min-height:20px"> الإجازة بأجر</label><div class="err" id="eerr"></div><button class="btn" data-act="savedrv">حفظ البيانات</button></section>
  <section class="card"><h2>تسجيل حضور</h2><label for="ad">التاريخ</label><input id="ad" type="date" value="${odate}"><label for="as">الحالة</label><select id="as">${Object.keys(ST).map(k=>`<option value="${k}">${ST[k][0]}</option>`).join('')}</select><label for="an">ملاحظة</label><input id="an"><button class="btn" data-act="addatt">تسجيل</button></section>
  <section class="card"><h2>فلوس وصلته</h2><label for="pd">التاريخ</label><input id="pd" type="date" value="${ymd(new Date())}"><label for="pa">المبلغ</label><input id="pa" type="number" inputmode="numeric"><label for="pn">ملاحظة</label><input id="pn"><button class="btn gold" data-act="addpay">تسجيل دفعة</button></section>
@@ -507,7 +551,7 @@ function oPay(){
  const opts=O.drivers.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');
  const all=[];O.drivers.forEach(d=>d.pay.forEach(x=>all.push({who:d.name,...x})));all.sort((a,b)=>a.d<b.d?1:-1);
  return `<section class="card"><h2>تسجيل دفعة</h2><label for="qd">السواق</label><select id="qd">${opts}</select><label for="qt">التاريخ</label><input id="qt" type="date" value="${ymd(new Date())}"><label for="qa">المبلغ</label><input id="qa" type="number" inputmode="numeric"><label for="qn">ملاحظة</label><input id="qn"><button class="btn gold" data-act="qpay">تسجيل</button></section>
- <section class="card"><h3>آخر الدفعات</h3><div class="list">${all.slice(0,15).map(x=>`<div class="li"><div><b>${esc(x.who)}</b><div class="n">${fd(x.d)}${x.n?" - "+esc(x.n):""}</div></div><span class="amt">${money(x.a)}</span></div>`).join('')||'<p class="muted">لسه مفيش دفعات.</p>'}</div></section>`}
+ <section class="card"><h3>آخر الدفعات</h3><div class="list">${all.slice(0,15).map(x=>`<div class="li"><div><b>${esc(x.who)}</b><div class="n">${fd(x.d)}${x.n?" - "+esc(x.n):""}</div></div><span class="amt">${money(x.a)}</span></div>`).join('')||'<p class="muted">لسه مفيش دفعات.</p>'}}</div></section>`}
 function oSet(){
  return `<section class="card"><h2>الرقم السري للإدارة</h2><p class="muted" style="margin:0 0 8px">رقم إدارة التطبيق: <b dir="ltr">${ADMIN_PHONE}</b></p><label for="op1">رقم سري جديد (6 أرقام)</label><input id="op1" type="text" inputmode="numeric" maxlength="6"><div class="err" id="oserr"></div><button class="btn" data-act="chpin">تغيير الرقم السري</button></section>
  <section class="card"><h2>منبه الفجر (04:45 ص)</h2><p class="muted" style="margin:0 0 8px">منبه تلقائي يوميًا الساعة 04:45 صباحًا بعد الفجر.</p><div class="who"><button class="btn ${alarmEnabled?'gold':'alt'}" data-act="togglealarm">${alarmEnabled?'المنبه مفعّل (إيقاف)':'المنبه متوقف (تفعيل)'}</button><button class="btn alt" data-act="testalarm">تجربة صوت المنبه</button></div></section>
