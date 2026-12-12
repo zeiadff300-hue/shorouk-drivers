@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شركة الشروق للمقاولات - بوابة سائق الحفار</title>
+  <title>شركة الشروق للمقاولات - بوابة سائق الحفار والإدارة</title>
   <style>
     :root {
       --bg: #070d19;
@@ -29,7 +29,7 @@
       background:
         linear-gradient(180deg, rgba(7, 13, 25, 0.86) 0%, rgba(11, 19, 36, 0.94) 55%, rgba(7, 13, 25, 0.98) 100%),
         url("https://www-assets.liebherr.com/media/bu-media/lhbu-corp/images/about-liebherr/portrait/divisions/product-segments-stages/lh-corp_produktsegment_emt_stage_w1920.jpg") center / cover fixed no-repeat;
-      padding-bottom: 60px;
+      padding-bottom: 64px;
     }
     .app {
       max-width: 470px;
@@ -38,7 +38,7 @@
     }
     .hero {
       position: relative;
-      border: 1px solid rgba(245, 158, 11, 0.32);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 22px;
       padding: 16px;
       margin-bottom: 12px;
@@ -78,7 +78,7 @@
     }
     .session-bar {
       margin-top: 12px;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px 12px;
@@ -86,7 +86,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
       font-size: 0.8rem;
+    }
+    .bar-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
     }
     .card {
       background: var(--card);
@@ -186,9 +192,9 @@
       color: #0f172a;
       border: none;
       border-radius: 9px;
-      padding: 8px 11px;
+      padding: 7px 10px;
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       cursor: pointer;
       touch-action: manipulation;
     }
@@ -290,10 +296,13 @@
 
       <div class="session-bar">
         <div>
-          <span style="color:var(--muted);">السائق المسجل:</span>
-          <strong id="activeDriverLabel" class="amber">لم يتم الدخول</strong>
+          <span style="color:var(--muted);">الحساب الحالي:</span>
+          <strong id="activeDriverLabel" class="amber">وضع السائق</strong>
         </div>
-        <button type="button" id="switchDriverBtn" class="mini-btn secondary">تبديل السائق</button>
+        <div class="bar-actions">
+          <button type="button" id="quickAdminBtn" class="mini-btn">🔐 حساب الإدارة</button>
+          <button type="button" id="switchDriverBtn" class="mini-btn secondary">تبديل السائق</button>
+        </div>
       </div>
     </div>
 
@@ -308,6 +317,7 @@
       <input id="loginMachineInput" type="text" placeholder="مثال: حفار 300 أو فولفو" />
 
       <button type="button" id="driverLoginBtn" class="btn btn-primary">دخول إلى حسابي</button>
+      <button type="button" id="openAdminFromLoginBtn" class="btn btn-outline">🔐 دخول حساب الإدارة (01098826286)</button>
     </div>
 
     <!-- المحتوى الرئيسي -->
@@ -474,35 +484,59 @@
       <div id="sec-admin" class="hidden">
         <div id="adminLoginCard" class="card">
           <h2>🔐 دخول حساب الإدارة</h2>
+          <div class="item-sub" style="margin-bottom:10px;">
+            رقم الإدارة: <strong class="amber">01098826286</strong> — الرقم السري: <strong class="amber">123489</strong>
+          </div>
           <label>رقم الإدارة</label>
-          <input id="adminPhoneInput" type="tel" inputmode="numeric" placeholder="01098826286" />
+          <input id="adminPhoneInput" type="tel" inputmode="numeric" value="01098826286" placeholder="01098826286" />
 
           <label>الرقم السري</label>
-          <input id="adminPinInput" type="password" inputmode="numeric" placeholder="123489" />
+          <input id="adminPinInput" type="password" inputmode="numeric" placeholder="أدخل 123489" />
 
-          <button type="button" id="adminLoginBtn" class="btn btn-primary">دخول الإدارة</button>
+          <button type="button" id="adminLoginBtn" class="btn btn-primary">دخول لوحة الإدارة</button>
         </div>
 
         <div id="adminPanelCard" class="hidden">
           <div class="card">
-            <h2>طلبات الفلوس والإجازات</h2>
-            <div id="adminMoneyList"></div>
-            <div id="adminLeaveList"></div>
-          </div>
-
-          <div class="card">
-            <h2>تحديد الأسعار والساعة الإضافية</h2>
+            <h2>💰 تحديد الأسعار والساعة الإضافية</h2>
             <label>سعر اليومية / الوردية (جنيه)</label>
             <input id="dayRateInput" type="number" />
 
             <label>سعر الساعة الإضافية (جنيه / ساعة)</label>
             <input id="otRateInput" type="number" />
 
-            <button type="button" id="saveRatesBtn" class="btn btn-primary">حفظ الأسعار</button>
+            <button type="button" id="saveRatesBtn" class="btn btn-primary">حفظ وتطبيق الأسعار الجديدة</button>
           </div>
 
           <div class="card">
-            <h2>إضافة سائق حفار جديد</h2>
+            <h2>📝 تسجيل حركة أو فلوس أو إضافي لسائق</h2>
+            <label>اختر السائق</label>
+            <select id="adminTargetDriverSelect"></select>
+
+            <label>نوع الحركة</label>
+            <select id="adminMoveType">
+              <option value="work">إضافة يوم شغل</option>
+              <option value="ot">إضافة ساعات إضافية</option>
+              <option value="paid">تسجيل فلوس وصلت / سلفة</option>
+            </select>
+
+            <label>العدد (أيام / ساعات) أو المبلغ (بالجنيه)</label>
+            <input id="adminMoveAmount" type="number" step="0.5" placeholder="مثال: 1 أو 3 أو 500" />
+
+            <label>ملاحظة</label>
+            <input id="adminMoveNote" type="text" placeholder="مثال: حساب وردية اليوم" />
+
+            <button type="button" id="adminAddMoveBtn" class="btn btn-success">تسجيل الحركة في حساب السائق</button>
+          </div>
+
+          <div class="card">
+            <h2>📩 طلبات الفلوس والإجازات الواردة</h2>
+            <div id="adminMoneyList"></div>
+            <div id="adminLeaveList"></div>
+          </div>
+
+          <div class="card">
+            <h2>➕ إضافة سائق حفار جديد</h2>
             <label>اسم السائق</label>
             <input id="newDriverNameInput" type="text" placeholder="مثال: كابتن / وليد حفار" />
             <button type="button" id="createDriverBtn" class="btn btn-primary">إضافة حساب سائق</button>
@@ -530,10 +564,10 @@
       }
     };
 
-    let state = JSON.parse(localStorage.getItem("shorouk_excavator_v2")) || {
+    let state = JSON.parse(localStorage.getItem("shorouk_excavator_v3")) || {
       dayRate: 700,
       overtimeRate: 90,
-      currentDriverId: null,
+      currentDriverId: "d_mahmoud",
       drivers: [
         {
           id: "d_mahmoud",
@@ -557,7 +591,7 @@
     };
 
     function saveState() {
-      localStorage.setItem("shorouk_excavator_v2", JSON.stringify(state));
+      localStorage.setItem("shorouk_excavator_v3", JSON.stringify(state));
     }
 
     function normalizeDigits(str) {
@@ -573,18 +607,39 @@
       window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
     }
 
-    function refreshDatalist() {
+    function refreshDatalistAndAdminSelect() {
       const dl = document.getElementById("driversDatalist");
-      dl.innerHTML = "";
-      state.drivers.forEach(d => {
-        const opt = document.createElement("option");
-        opt.value = d.name;
-        dl.appendChild(opt);
-      });
+      const sel = document.getElementById("adminTargetDriverSelect");
+      const prevAdminVal = sel ? sel.value : "";
+
+      if (dl) {
+        dl.innerHTML = "";
+        state.drivers.forEach(d => {
+          const opt = document.createElement("option");
+          opt.value = d.name;
+          dl.appendChild(opt);
+        });
+      }
+
+      if (sel) {
+        sel.innerHTML = "";
+        state.drivers.forEach(d => sel.add(new Option(`${d.name} (${d.machine})`, d.id)));
+        if (prevAdminVal && state.drivers.some(d => d.id === prevAdminVal)) {
+          sel.value = prevAdminVal;
+        } else if (state.currentDriverId) {
+          sel.value = state.currentDriverId;
+        }
+      }
     }
 
     function getDriver() {
       return state.drivers.find(d => d.id === state.currentDriverId) || state.drivers[0];
+    }
+
+    function openAdminDirectly() {
+      document.getElementById("driverLoginCard").classList.add("hidden");
+      document.getElementById("mainWorkspace").classList.remove("hidden");
+      showSection("admin");
     }
 
     function loginDriver() {
@@ -642,10 +697,13 @@
         loginCard.classList.remove("hidden");
         workspace.classList.add("hidden");
       }
-      refreshDatalist();
+      refreshDatalistAndAdminSelect();
     }
 
     function showSection(sec) {
+      document.getElementById("driverLoginCard").classList.add("hidden");
+      document.getElementById("mainWorkspace").classList.remove("hidden");
+
       ["account", "money", "overtime", "leave", "alarm", "admin"].forEach(id => {
         const el = document.getElementById("sec-" + id);
         if (el) el.classList.toggle("hidden", id !== sec);
@@ -664,6 +722,7 @@
 
     function renderAccount() {
       const d = getDriver();
+      if (!d) return;
       const { earned, balance } = calcTotals(d);
 
       document.getElementById("accEarned").textContent = earned.toLocaleString() + " ج";
@@ -687,6 +746,7 @@
 
     function recordSelfPayment() {
       const d = getDriver();
+      if (!d) return;
       const amt = Number(document.getElementById("selfPaidAmount").value);
       const note = document.getElementById("selfPaidNote").value.trim() || "تسجيل بواسطة السائق";
       if (!amt || amt <= 0) {
@@ -704,6 +764,7 @@
 
     function sendMoneyRequest() {
       const d = getDriver();
+      if (!d) return;
       const amt = Number(document.getElementById("reqMoneyAmount").value);
       const reason = document.getElementById("reqMoneyReason").value.trim() || "طلب سلفة";
       if (!amt || amt <= 0) {
@@ -735,6 +796,7 @@
 
     function renderMoneySection() {
       const d = getDriver();
+      if (!d) return;
       const box = document.getElementById("myMoneyRequests");
       const mine = state.moneyRequests.filter(r => r.driverId === d.id).slice().reverse();
       box.innerHTML = mine.length ? "" : `<div class="item-sub">لا توجد طلبات فلوس مقدمة</div>`;
@@ -751,6 +813,7 @@
 
     function recordSelfOvertime() {
       const d = getDriver();
+      if (!d) return;
       const hrs = Number(document.getElementById("selfOtHours").value);
       const note = document.getElementById("selfOtNote").value.trim() || "ساعات إضافية مسجلة بواسطة السائق";
       if (!hrs || hrs <= 0) {
@@ -774,6 +837,7 @@
 
     function renderOvertimeSection() {
       const d = getDriver();
+      if (!d) return;
       const otVal = Math.round(d.otHours * state.overtimeRate);
       document.getElementById("otTotalHours").textContent = `${d.otHours} ساعة`;
       document.getElementById("otTotalValue").textContent = `${otVal.toLocaleString()} ج`;
@@ -794,6 +858,7 @@
 
     function sendLeaveRequest() {
       const d = getDriver();
+      if (!d) return;
       const start = document.getElementById("leaveStartInput").value || new Date().toISOString().slice(0, 10);
       const days = Number(document.getElementById("leaveDaysInput").value) || 1;
       const reason = document.getElementById("leaveReasonInput").value.trim() || "طلب إجازة";
@@ -817,6 +882,7 @@
 
     function renderLeaveSection() {
       const d = getDriver();
+      if (!d) return;
       const box = document.getElementById("myLeaveRequests");
       const mine = state.leaveRequests.filter(r => r.driverId === d.id).slice().reverse();
       box.innerHTML = mine.length ? "" : `<div class="item-sub">لا توجد طلبات إجازة</div>`;
@@ -938,15 +1004,47 @@
       document.getElementById("adminPanelCard").classList.remove("hidden");
       document.getElementById("dayRateInput").value = state.dayRate;
       document.getElementById("otRateInput").value = state.overtimeRate;
+      refreshDatalistAndAdminSelect();
       renderAdminPanel();
-      showToast("تم فتح حساب الإدارة");
+      showToast("تم فتح لوحة الإدارة");
     }
 
     function logoutAdmin() {
       document.getElementById("adminLoginCard").classList.remove("hidden");
       document.getElementById("adminPanelCard").classList.add("hidden");
-      document.getElementById("adminPhoneInput").value = "";
       document.getElementById("adminPinInput").value = "";
+    }
+
+    function adminAddMovement() {
+      const dId = document.getElementById("adminTargetDriverSelect").value;
+      const d = state.drivers.find(x => x.id === dId);
+      if (!d) return;
+
+      const type = document.getElementById("adminMoveType").value;
+      const amt = Number(document.getElementById("adminMoveAmount").value);
+      const note = document.getElementById("adminMoveNote").value.trim() || "تسجيل الإدارة";
+
+      if (!amt || amt <= 0) {
+        showToast("اكتب العدد أو المبلغ");
+        return;
+      }
+
+      if (type === "work") {
+        d.workDays += amt;
+        d.logs.push({ kind: "work", title: `يومية شغل (${amt} يوم)`, sub: note, amount: `+${Math.round(amt * state.dayRate)} ج` });
+      } else if (type === "ot") {
+        d.otHours += amt;
+        d.logs.push({ kind: "ot", title: `ساعات إضافية (${amt} ساعة)`, sub: note, amount: `+${Math.round(amt * state.overtimeRate)} ج` });
+      } else if (type === "paid") {
+        d.paid += amt;
+        d.logs.push({ kind: "paid", title: "فلوس وصلت / دفعة", sub: note, amount: `-${amt} ج` });
+      }
+
+      document.getElementById("adminMoveAmount").value = "";
+      document.getElementById("adminMoveNote").value = "";
+      saveState();
+      renderAll();
+      showToast(`تم تحديث حساب ${d.name}`);
     }
 
     function decideMoney(id, ok) {
@@ -1111,6 +1209,8 @@
     }
 
     function bindAllButtons() {
+      document.getElementById("quickAdminBtn").addEventListener("click", openAdminDirectly);
+      document.getElementById("openAdminFromLoginBtn").addEventListener("click", openAdminDirectly);
       document.getElementById("driverLoginBtn").addEventListener("click", loginDriver);
       document.getElementById("switchDriverBtn").addEventListener("click", logoutDriver);
 
@@ -1133,16 +1233,19 @@
 
       document.getElementById("adminLoginBtn").addEventListener("click", loginAdmin);
       document.getElementById("saveRatesBtn").addEventListener("click", saveAdminRates);
+      document.getElementById("adminAddMoveBtn").addEventListener("click", adminAddMovement);
       document.getElementById("createDriverBtn").addEventListener("click", createDriverAccount);
       document.getElementById("adminLogoutBtn").addEventListener("click", logoutAdmin);
     }
 
     function renderAll() {
-      if (!state.currentDriverId) return;
-      renderAccount();
-      renderMoneySection();
-      renderOvertimeSection();
-      renderLeaveSection();
+      refreshDatalistAndAdminSelect();
+      if (state.currentDriverId) {
+        renderAccount();
+        renderMoneySection();
+        renderOvertimeSection();
+        renderLeaveSection();
+      }
       renderAlarmsSection();
     }
 
