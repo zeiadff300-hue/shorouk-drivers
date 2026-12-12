@@ -1,659 +1,951 @@
 <!doctype html>
+
 <html lang="ar" dir="rtl">
+
 <head>
+
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
 <title>الشروق للمقاولات - السواقين</title>
+
 <meta name="theme-color" content="#1f3864">
+
 <meta name="mobile-web-app-capable" content="yes">
+
 <meta name="apple-mobile-web-app-capable" content="yes">
+
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 <meta name="apple-mobile-web-app-title" content="الشروق - السواقين">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+
 <style>
+
 :root{
-  --bg:#f2f4f8; --surface:#ffffff; --ink:#14213d; --muted:#5a6684; --line:#dde2ec;
-  --hdr:#1f3864; --hdr-ink:#ffffff; --accent:#e9a21b; --accent-ink:#2b1d00;
-  --good:#1f8a4c; --bad:#c0392b; --warn:#b7791f; --leave:#5b6fa3;
-  --good-bg:#e3f4ea; --bad-bg:#fbe7e4; --warn-bg:#fcf1d9; --leave-bg:#e6eaf5;
-  --soft:#eaeff8; --radius:14px;
-  --font:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+
+--bg:#f2f4f8; --surface:#ffffff; --ink:#14213d; --muted:#5a6684; --line:#dde2ec;
+
+--hdr:#1f3864; --hdr-ink:#ffffff; --accent:#e9a21b; --accent-ink:#2b1d00;
+
+--good:#1f8a4c; --bad:#c0392b; --warn:#b7791f; --leave:#5b6fa3;
+
+--good-bg:#e3f4ea; --bad-bg:#fbe7e4; --warn-bg:#fcf1d9; --leave-bg:#e6eaf5;
+
+--soft:#eaeff8; --radius:14px;
+
+--font:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+
 }
+
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0d1426; --surface:#16203a; --ink:#edf0f8; --muted:#9aa6c4; --line:#26314e; --hdr:#14224a; --hdr-ink:#fff;
-  --good:#58c88a; --bad:#ff8a7a; --warn:#f0c060; --leave:#9db0e6;
-  --good-bg:#16342a; --bad-bg:#3a1f1d; --warn-bg:#3a2f14; --leave-bg:#222c4d; --soft:#1d2848; color-scheme:dark}}
+
+--bg:#0d1426; --surface:#16203a; --ink:#edf0f8; --muted:#9aa6c4; --line:#26314e; --hdr:#14224a; --hdr-ink:#fff;
+
+--good:#58c88a; --bad:#ff8a7a; --warn:#f0c060; --leave:#9db0e6;
+
+--good-bg:#16342a; --bad-bg:#3a1f1d; --warn-bg:#3a2f14; --leave-bg:#222c4d; --soft:#1d2848; color-scheme:dark}}
+
 *{box-sizing:border-box}
+
 html,body{margin:0;padding:0}
+
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;direction:rtl;padding-bottom:88px}
+
 .shell{max-width:520px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
 .top{background:var(--hdr);color:var(--hdr-ink);padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:22px}
+
 .top .shell{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
 .brand{font-weight:800;font-size:23px;line-height:1.2}
+
 .brand small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px}
+
 .logo{width:46px;height:46px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
+
 main.shell{padding-top:16px;display:flex;flex-direction:column;gap:14px}
+
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+
 h2{font-size:18px;margin:0 0 10px;font-weight:800}
+
 h3{font-size:15px;margin:0 0 8px;font-weight:600;color:var(--muted)}
+
 .muted{color:var(--muted);font-size:14px}
+
 .hero{background:var(--hdr);color:var(--hdr-ink);border-radius:var(--radius);padding:18px}
+
 .hero .lbl{opacity:.85;font-size:14px}
+
 .hero .big{font-size:40px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+
 .hero .big span{font-size:18px;font-weight:600;margin-inline-start:6px}
+
 .hero.neg .big{color:#ffb4a8}
+
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+
 .tile b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+
 .tile span{font-size:12.5px;color:var(--muted)}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+
 .s-p{background:var(--good-bg);color:var(--good)} .s-h{background:var(--warn-bg);color:var(--warn)}
+
 .s-a{background:var(--bad-bg);color:var(--bad)} .s-l{background:var(--leave-bg);color:var(--leave)}
+
 label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+
 input,select,textarea,button{font:inherit;color:inherit}
+
 input,select,textarea{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--hdr);color:var(--hdr-ink);font-weight:800;cursor:pointer;text-decoration:none;padding:10px 14px;margin-top:12px}
+
 .btn.alt{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+
 .btn.wa{background:#1f9d55;color:#fff}
+
 .btn.gold{background:var(--accent);color:var(--accent-ink)}
+
 .btn.danger{background:var(--bad);color:#fff}
+
 .btn.sm{min-height:38px;width:auto;margin:0;padding:6px 14px;font-size:14px}
+
 .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+
 .row>*{min-width:0}
+
 .list{display:flex;flex-direction:column}
+
 .li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+
 .li:last-child{border-bottom:0}
+
 .li .n{font-size:13px;color:var(--muted)}
+
 .amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
 .amt.neg{color:var(--bad)} .amt.pos{color:var(--good)}
+
 .seg{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px}
+
 .seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 6px;font-weight:600;cursor:pointer;min-height:40px}
+
 .seg button.on{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.15);color:var(--hdr)}
+
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+
 .grid .h{font-size:12px;text-align:center;color:var(--muted)}
+
 .day{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:600;background:var(--bg);color:var(--muted);font-variant-numeric:tabular-nums}
+
 .day.empty{background:transparent}
+
 .tabbar{position:fixed;inset:auto 0 0 0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+
 .tabbar nav{display:flex;width:100%;max-width:520px;gap:2px}
+
 .tabbar button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;min-height:54px}
+
 .tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
 .tabbar button.on{color:var(--hdr);background:var(--soft)}
+
 .dua{font-size:20px;line-height:2;margin:6px 0}
+
 .dua-src{font-size:13px;color:var(--muted)}
+
 .count{display:flex;align-items:center;justify-content:center;min-width:64px;height:44px;border-radius:12px;border:1.5px solid var(--accent);background:transparent;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer}
+
 .count.done{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+
 .num{direction:ltr;unicode-bidi:plaintext;font-size:26px;font-weight:800;letter-spacing:.5px;user-select:all;-webkit-user-select:all}
+
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:9;max-width:90vw;text-align:center}
+
 .err{color:var(--bad);font-weight:600;font-size:14px;min-height:20px;margin-top:8px}
+
 .foot{text-align:center;font-size:13px;color:var(--muted);padding:6px 0 4px}
+
 .foot a{color:inherit}
+
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-inline-end:6px}
+
 .who{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
 .who .btn{flex:1}
+
 .x{border:0;background:transparent;color:var(--bad);font-size:18px;cursor:pointer;min-width:40px;min-height:40px}
+
 details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+
 .alarm-banner{background:var(--accent);color:var(--accent-ink);border:2px solid var(--ink);border-radius:var(--radius);padding:14px 16px}
+
 .reciter-badge{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--hdr);padding:5px 10px;border-radius:8px;font-size:13px;font-weight:700;margin-bottom:8px}
+
 .install-box{background:var(--soft);border:1.5px dashed var(--hdr);border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+
 .gcard{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:center}
+
 .gcard svg{display:block;width:100%;height:78px}
+
 .gcard span{display:block;padding:6px 4px;font-size:12px;font-weight:700;color:var(--ink)}
+
 @media print{.tabbar,.btn,.seg,.foot,.alarm-banner,.install-box{display:none!important}body{padding-bottom:0;background:#fff}}
+
 </style>
+
 </head>
+
 <body>
+
 <div id="app"></div>
+
 <script id="state" type="application/json">{"v":1,"updated":"2026-12-12","drivers":[{"id":"demo","name":"سواق تجربة (مثال)","blob":{"s":"xLqccH7LOYBERbPwEUcrzA==","i":"gZsufrpi2LvE9eSp","c":"Cg5XZyWoTUVqDPmlRb151wLRnPtDnj4+cp6OAiRUoU3ezg5VaYJGV4K0eehpwcnaeVfCxKQINaYfstesu+kKNYwEZtXESZ6kdE/rOmGKDhvMfatuGDq5++NClbILDl9bzHo18TlwiBibSL6paIXpW5Fqt/V/IejzwA9iuwx5i4nZ9DVvlwWB6P4nEuOf3SH/iju7eoldKVYj9A2c5Ci8IHyziKVu/rI3ISIen9ZEWzB5iEmKrAJmg6tdRTqQLOmpas8ZX70VWg+J8orUSLTXg2elT6BWuiq/dKidQenC0n8rzd6rDRiSU9eMsNXjIJoK5l6v9ItWznlPwwIyNshh0KS2T52JdFzFdZS3tntxNYGjVW6V61/tkCIc4mj4ZjEO7w=="}}],"owner":{"s":"zfC27yS7yo52ffIexZGq8w==","i":"bogaJUzesy2H0LVS","c":"JJo7CrrstX8tzg2ebxVRWTyoN2A5U1GSUut9VvAEC5aHvdzPXGMbaRab3df57MP1py2laRpkkWiAq8BrhDX9e42ZJMOXk3OCRhxTmo0rYJrc9HcqnXpDD6/YYTODykjE8Gwcodc/85qr8S8wFoZ8/X+W9e/tDUs6KSMA+aAVQID48IZ7ql8ldSE3XClQUFPffX9sibKcVnNeWnp4jWxn2o+mYsK++x7D9laErqsQwRDMOYfG79ujsgS1wEOY/g6JjkPahAy71vqvjLemwKbIQWok881ZQWrFHeQFLgnthMKGqMYG4ROO8u2/iLkm56E2M8kqw+NKY6UHso/dPyH8n67pCzYvA3PcHs2FGLeADZIoE07XIHadZes/71E/yBRf1V5PzOUDF6uUidtbi7J/1GygF3D9RBnRf1sfuDSXUD65PbVb8gfhc4ntC2+H6WU/+Mb1p2Yk3qO1b6NrVIrgQPIgpW+3Vxw4+w7vbjJstikc8Q=="}}</script>
+
 <script id="appjs">
+
 (function(){
+
 'use strict';
+
 const $=s=>document.querySelector(s);
+
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+
+
 const CONTACTS=[
-  {phone:'01002975199',name:'الحج مرتضى',role:'إدارة الشركة'},
-  {phone:'01030904548',name:'محمود فرج',role:'متابعة وتشغيل'},
-  {phone:'01098826286',name:'إدارة التطبيق',role:'التحكم وحسابات السواقين'}
+
+{phone:'01002975199',name:'الحج مرتضى',role:'إدارة الشركة'},
+
+{phone:'01030904548',name:'محمود فرج',role:'متابعة وتشغيل'},
+
+{phone:'01098826286',name:'إدارة التطبيق',role:'التحكم وحسابات السواقين'}
+
 ];
+
 const ADMIN_PHONE='01098826286';
+
 const PH=CONTACTS.map(c=>c.phone);
+
 const waLink=(n,t)=>'https://wa.me/20'+n.replace(/^0/,'')+(t?'?text='+encodeURIComponent(t):'');
+
 const IT=150000;
+
 let S={v:1,updated:'2026-12-12',drivers:[],owner:null};
+
 try{
-  const rawState=$('#state');
-  if(rawState&&rawState.textContent)S=JSON.parse(rawState.textContent);
+
+const rawState=$('#state');
+
+if(rawState&&rawState.textContent)S=JSON.parse(rawState.textContent);
+
 }catch(e){}
 
+
+
 const ST={p:['حضور','s-p'],h:['نص يوم','s-h'],a:['غياب','s-a'],l:['إجازة','s-l']};
+
 const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
 const fd=s=>{const d=new Date(s+'T00:00:00');return WD[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')};
+
 const money=n=>(Math.round(n*100)/100).toLocaleString('en-US');
+
 const sum=a=>a.reduce((t,x)=>t+(Number(x.a)||0),0);
+
 const normPin=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g,'');
+
 const uid=()=>'d'+Math.random().toString(36).slice(2,8);
+
 let store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
 let sess={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 
+
+
 const E8=new TextEncoder(),D8=new TextDecoder();
+
 function b64(u){let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+
 async function dk(pin,salt){const km=await crypto.subtle.importKey('raw',E8.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:IT,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+
 async function seal(obj,pin){const s=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12));const k=await dk(pin,s);const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:i},k,E8.encode(JSON.stringify(obj))));return{s:b64(s),i:b64(i),c:b64(c)}}
+
 async function unseal(b,pin){const k=await dk(pin,unb64(b.s));const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(b.i)},k,unb64(b.c));return JSON.parse(D8.decode(p))}
 
+
+
 let deferredInstallPrompt=null;
+
 window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();
-  deferredInstallPrompt=e;
-  render();
+
+e.preventDefault();
+
+deferredInstallPrompt=e;
+
+render();
+
 });
+
 window.addEventListener('appinstalled',()=>{
-  deferredInstallPrompt=null;
-  toast('تم تثبيت التطبيق على الموبايل');
-  render();
+
+deferredInstallPrompt=null;
+
+toast('تم تثبيت التطبيق على الموبايل');
+
+render();
+
 });
+
+
 
 function setupPWA(){
-  try{
-    const iconSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#1f3864"/><circle cx="96" cy="96" r="62" fill="#e9a21b"/><text x="96" y="122" text-anchor="middle" font-family="Arial,sans-serif" font-size="78" font-weight="bold" fill="#1f3864">ش</text></svg>';
-    const iconUrl='data:image/svg+xml;base64,'+b64(E8.encode(iconSvg));
-    const linkIcon=document.createElement('link');
-    linkIcon.rel='icon';
-    linkIcon.href=iconUrl;
-    document.head.appendChild(linkIcon);
 
-    const appleIcon=document.createElement('link');
-    appleIcon.rel='apple-touch-icon';
-    appleIcon.href=iconUrl;
-    document.head.appendChild(appleIcon);
+try{
 
-    const manifest={
-      name:'الشروق للمقاولات - السواقين',
-      short_name:'الشروق - السواقين',
-      start_url:'./',
-      display:'standalone',
-      background_color:'#1f3864',
-      theme_color:'#1f3864',
-      dir:'rtl',
-      lang:'ar',
-      icons:[{src:iconUrl,sizes:'192x192',type:'image/svg+xml',purpose:'any maskable'}]
-    };
-    const mBlob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
-    const mLink=document.createElement('link');
-    mLink.rel='manifest';
-    mLink.href=URL.createObjectURL(mBlob);
-    document.head.appendChild(mLink);
-  }catch(e){}
+const iconSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#1f3864"/><circle cx="96" cy="96" r="62" fill="#e9a21b"/><text x="96" y="122" text-anchor="middle" font-family="Arial,sans-serif" font-size="78" font-weight="bold" fill="#1f3864">ش</text></svg>';
+
+const iconUrl='data:image/svg+xml;base64,'+b64(E8.encode(iconSvg));
+
+const linkIcon=document.createElement('link');
+
+linkIcon.rel='icon';
+
+linkIcon.href=iconUrl;
+
+document.head.appendChild(linkIcon);
+
+
+
+const appleIcon=document.createElement('link');
+
+appleIcon.rel='apple-touch-icon';
+
+appleIcon.href=iconUrl;
+
+document.head.appendChild(appleIcon);
+
+
+
+const manifest={
+
+name:'الشروق للمقاولات - السواقين',
+
+short_name:'الشروق - السواقين',
+
+start_url:'./',
+
+display:'standalone',
+
+background_color:'#1f3864',
+
+theme_color:'#1f3864',
+
+dir:'rtl',
+
+lang:'ar',
+
+icons:[{src:iconUrl,sizes:'192x192',type:'image/svg+xml',purpose:'any maskable'}]
+
+};
+
+const mBlob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
+
+const mLink=document.createElement('link');
+
+mLink.rel='manifest';
+
+mLink.href=URL.createObjectURL(mBlob);
+
+document.head.appendChild(mLink);
+
+}catch(e){}
+
 }
+
+
 
 async function promptInstallApp(){
-  if(deferredInstallPrompt){
-    deferredInstallPrompt.prompt();
-    const res=await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt=null;
-    if(res&&res.outcome==='accepted')toast('جاري تثبيت التطبيق...');
-    render();
-    return;
-  }
-  toast('افتح قائمة المتصفح (⋮ أو مشاركة) واختر "إضافة إلى الشاشة الرئيسية"');
+
+if(deferredInstallPrompt){
+
+deferredInstallPrompt.prompt();
+
+const res=await deferredInstallPrompt.userChoice;
+
+deferredInstallPrompt=null;
+
+if(res&&res.outcome==='accepted')toast('جاري تثبيت التطبيق...');
+
+render();
+
+return;
+
 }
+
+toast('افتح قائمة المتصفح (⋮ أو مشاركة) واختر "إضافة إلى الشاشة الرئيسية"');
+
+}
+
+
 
 let alarmCtx=null,alarmTimer=null,alarmRinging=false,playingKey='',audioPlayer=null;
+
 let alarmEnabled=store.get('shorouk.alarm.on')!=='0';
 
+
+
 function stopAllAudio(){
-  if(audioPlayer){try{audioPlayer.pause();audioPlayer.currentTime=0}catch(e){}audioPlayer=null}
-  if('speechSynthesis' in window){try{window.speechSynthesis.cancel()}catch(e){}}
-  playingKey='';
+
+if(audioPlayer){try{audioPlayer.pause();audioPlayer.currentTime=0}catch(e){}audioPlayer=null}
+
+if('speechSynthesis' in window){try{window.speechSynthesis.cancel()}catch(e){}}
+
+playingKey='';
+
 }
+
+
 
 function playTone(repeat){
-  try{
-    const AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC)return;
-    if(!alarmCtx)alarmCtx=new AC();
-    if(alarmCtx.state==='suspended')alarmCtx.resume();
-    const beep=()=>{
-      if(!alarmCtx)return;
-      const now=alarmCtx.currentTime;
-      [880,1046.5,880].forEach((freq,idx)=>{
-        const osc=alarmCtx.createOscillator();
-        const gain=alarmCtx.createGain();
-        osc.type='triangle';
-        osc.frequency.setValueAtTime(freq,now+idx*0.22);
-        gain.gain.setValueAtTime(0.001,now+idx*0.22);
-        gain.gain.exponentialRampToValueAtTime(0.25,now+idx*0.22+0.04);
-        gain.gain.exponentialRampToValueAtTime(0.001,now+idx*0.22+0.2);
-        osc.connect(gain);gain.connect(alarmCtx.destination);
-        osc.start(now+idx*0.22);osc.stop(now+idx*0.22+0.21);
-      });
-    };
-    beep();
-    clearInterval(alarmTimer);
-    if(repeat){alarmTimer=setInterval(beep,1500)}
-  }catch(e){}
+
+try{
+
+const AC=window.AudioContext||window.webkitAudioContext;
+
+if(!AC)return;
+
+if(!alarmCtx)alarmCtx=new AC();
+
+if(alarmCtx.state==='suspended')alarmCtx.resume();
+
+const beep=()=>{
+
+if(!alarmCtx)return;
+
+const now=alarmCtx.currentTime;
+
+[880,1046.5,880].forEach((freq,idx)=>{
+
+const osc=alarmCtx.createOscillator();
+
+const gain=alarmCtx.createGain();
+
+osc.type='triangle';
+
+osc.frequency.setValueAtTime(freq,now+idx*0.22);
+
+gain.gain.setValueAtTime(0.001,now+idx*0.22);
+
+gain.gain.exponentialRampToValueAtTime(0.25,now+idx*0.22+0.04);
+
+gain.gain.exponentialRampToValueAtTime(0.001,now+idx*0.22+0.2);
+
+osc.connect(gain);gain.connect(alarmCtx.destination);
+
+osc.start(now+idx*0.22);osc.stop(now+idx*0.22+0.21);
+
+});
+
+};
+
+beep();
+
+clearInterval(alarmTimer);
+
+if(repeat){alarmTimer=setInterval(beep,1500)}
+
+}catch(e){}
+
 }
+
+
 
 function stopAlarm(){
-  alarmRinging=false;
-  clearInterval(alarmTimer);alarmTimer=null;
-  stopAllAudio();
-  render();
+
+alarmRinging=false;
+
+clearInterval(alarmTimer);alarmTimer=null;
+
+stopAllAudio();
+
+render();
+
 }
+
+
 
 function triggerFajrAlarm(isTest){
-  alarmRinging=true;
-  if(!isTest)store.set('shorouk.alarm.last',ymd(new Date()));
-  playTone(true);
-  render();
+
+alarmRinging=true;
+
+if(!isTest)store.set('shorouk.alarm.last',ymd(new Date()));
+
+playTone(true);
+
+render();
+
 }
+
+
 
 function checkFajrAlarm(){
-  if(!alarmEnabled||alarmRinging)return;
-  const now=new Date();
-  if(now.getHours()===4&&now.getMinutes()===45){
-    const today=ymd(now);
-    if(store.get('shorouk.alarm.last')!==today){
-      triggerFajrAlarm(false);
-    }
-  }
+
+if(!alarmEnabled||alarmRinging)return;
+
+const now=new Date();
+
+if(now.getHours()===4&&now.getMinutes()===45){
+
+const today=ymd(now);
+
+if(store.get('shorouk.alarm.last')!==today){
+
+triggerFajrAlarm(false);
+
 }
+
+}
+
+}
+
+
 
 function playDhikrAudio(item,key){
-  if(playingKey===key){
-    stopAllAudio();
-    render();
-    return;
-  }
-  stopAllAudio();
-  playingKey=key;
-  render();
 
-  if(item.audio){
-    try{
-      audioPlayer=new Audio(item.audio);
-      audioPlayer.onended=()=>{playingKey='';render()};
-      audioPlayer.onerror=()=>{
-        audioPlayer=null;
-        fallbackTTS(item.text,key);
-      };
-      audioPlayer.play().catch(()=>fallbackTTS(item.text,key));
-      return;
-    }catch(e){
-      fallbackTTS(item.text,key);
-      return;
-    }
-  }
-  fallbackTTS(item.text,key);
+if(playingKey===key){
+
+stopAllAudio();
+
+render();
+
+return;
+
 }
+
+stopAllAudio();
+
+playingKey=key;
+
+render();
+
+
+
+if(item.audio){
+
+try{
+
+audioPlayer=new Audio(item.audio);
+
+audioPlayer.onended=()=>{playingKey='';render()};
+
+audioPlayer.onerror=()=>{
+
+audioPlayer=null;
+
+fallbackTTS(item.text,key);
+
+};
+
+audioPlayer.play().catch(()=>fallbackTTS(item.text,key));
+
+return;
+
+}catch(e){
+
+fallbackTTS(item.text,key);
+
+return;
+
+}
+
+}
+
+fallbackTTS(item.text,key);
+
+}
+
+
 
 function fallbackTTS(text,key){
-  try{
-    if(!('speechSynthesis' in window)){
-      playingKey='';render();
-      toast('تأكد من اتصال الإنترنت لتشغيل التلاوة الصوتية');
-      return;
-    }
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang='ar-SA';
-    u.rate=0.88;
-    u.onend=()=>{playingKey='';render()};
-    u.onerror=()=>{playingKey='';render()};
-    window.speechSynthesis.speak(u);
-  }catch(e){
-    playingKey='';render();
-  }
+
+try{
+
+if(!('speechSynthesis' in window)){
+
+playingKey='';render();
+
+toast('تأكد من اتصال الإنترنت لتشغيل التلاوة الصوتية');
+
+return;
+
 }
+
+const u=new SpeechSynthesisUtterance(text);
+
+u.lang='ar-SA';
+
+u.rate=0.88;
+
+u.onend=()=>{playingKey='';render()};
+
+u.onerror=()=>{playingKey='';render()};
+
+window.speechSynthesis.speak(u);
+
+}catch(e){
+
+playingKey='';render();
+
+}
+
+}
+
+
 
 let mode='app',tab='home',me=null,logSub='att',logM=ymd(new Date()).slice(0,7),duaSet='am',reqTo=0,busy=false;
+
 let O=null,OP=null,dirty=false,otab='today',odate=ymd(new Date()),odrv=null,loginErr='',counts={};
+
 const app=$('#app');
+
 const ICON={
- home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
- log:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/></svg>',
- req:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>',
- dua:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>',
- tel:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
- users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M17 5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6"/></svg>',
- cash:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>',
- cog:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>'
+
+home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+
+log:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/></svg>',
+
+req:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>',
+
+dua:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>',
+
+tel:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+
+users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M17 5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6"/></svg>',
+
+cash:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>',
+
+cog:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>'
+
 };
+
 function toast(t){const o=$('.toast');if(o)o.remove();const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+
 function copy(t){const done=()=>toast('اتنسخ');try{navigator.clipboard.writeText(t).then(done,()=>toast('اضغط مطولاً على الرقم وانسخه'))}catch(e){toast('اضغط مطولاً على الرقم وانسخه')}}
 
+
+
 function calc(p){const c={p:0,h:0,a:0,l:0};p.att.forEach(x=>{if(c[x.s]!=null)c[x.s]++});
- const earned=p.rate*(c.p+c.h/2+(p.leavePaid?c.l:0));const adj=sum(p.adj),pay=sum(p.pay);return{c,earned,adj,pay,bal:earned+adj-pay}}
+
+const earned=p.rate*(c.p+c.h/2+(p.leavePaid?c.l:0));const adj=sum(p.adj),pay=sum(p.pay);return{c,earned,adj,pay,bal:earned+adj-pay}}
+
 function monthCounts(p,m){const c={p:0,h:0,a:0,l:0};p.att.filter(x=>x.d.startsWith(m)).forEach(x=>{if(c[x.s]!=null)c[x.s]++});return c}
 
+
+
 function contractingGallery(){
-  return `<section class="card">
-    <h2>معدات وأعمال المقاولات</h2>
-    <div class="gallery">
-      <div class="gcard">
-        <svg viewBox="0 0 160 80" aria-hidden="true">
-          <rect width="160" height="80" fill="#1f3864"/>
-          <rect x="0" y="62" width="160" height="18" fill="#3a4c6e"/>
-          <rect x="44" y="34" width="44" height="22" rx="4" fill="#e9a21b"/>
-          <rect x="74" y="24" width="14" height="14" rx="2" fill="#ffd166"/>
-          <path d="M44 44 L18 22 L12 34 L34 50" fill="none" stroke="#e9a21b" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="52" cy="58" r="7" fill="#14213d" stroke="#fff" stroke-width="2"/>
-          <circle cx="80" cy="58" r="7" fill="#14213d" stroke="#fff" stroke-width="2"/>
-        </svg>
-        <span>حفارات ولوادر</span>
-      </div>
-      <div class="gcard">
-        <svg viewBox="0 0 160 80" aria-hidden="true">
-          <rect width="160" height="80" fill="#16284a"/>
-          <rect x="0" y="62" width="160" height="18" fill="#2d3e5e"/>
-          <path d="M22 46 L76 46 L86 24 L32 24 Z" fill="#e9a21b"/>
-          <rect x="78" y="34" width="34" height="20" rx="3" fill="#f4f6fa"/>
-          <rect x="96" y="38" width="12" height="9" rx="1.5" fill="#1f3864"/>
-          <circle cx="38" cy="57" r="7" fill="#0d1426" stroke="#e9a21b" stroke-width="2"/>
-          <circle cx="64" cy="57" r="7" fill="#0d1426" stroke="#e9a21b" stroke-width="2"/>
-          <circle cx="98" cy="57" r="7" fill="#0d1426" stroke="#e9a21b" stroke-width="2"/>
-        </svg>
-        <span>قلابات ونقل ثقيل</span>
-      </div>
-      <div class="gcard">
-        <svg viewBox="0 0 160 80" aria-hidden="true">
-          <rect width="160" height="80" fill="#1f3864"/>
-          <rect x="0" y="62" width="160" height="18" fill="#3a4c6e"/>
-          <polygon points="35,62 55,22 75,62" fill="#e9a21b"/>
-          <line x1="42" y1="48" x2="68" y2="48" stroke="#1f3864" stroke-width="3"/>
-          <rect x="86" y="36" width="38" height="26" fill="#9fb3d9"/>
-          <rect x="92" y="42" width="9" height="9" fill="#1f3864"/>
-          <rect x="108" y="42" width="9" height="9" fill="#1f3864"/>
-        </svg>
-        <span>مواقع وإنشاءات</span>
-      </div>
-    </div>
-  </section>`;
+
+return `<section class="card">
+
+<h2>معدات وأعمال المقاولات</h2>
+
+<div class="gallery">
+
+<div class="gcard">
+
+<svg viewBox="0 0 160 80" aria-hidden="true">
+
+<rect width="160" height="80" fill="#1f3864"/>
+
+<rect x="0" y="62" width="160" height="18" fill="#3a4c6e"/>
+
+<rect x="44" y="34" width="44" height="22" rx="4" fill="#e9a21b"/>
+
+<rect x="74" y="24" width="14" height="14" rx="2" fill="#ffd166"/>
+
+<path d="M44 44 L18 22 L12 34 L34 50" fill="none" stroke="#e9a21b" stroke-width="5" stroke-linecap="round"/>
+
+<circle cx="52" cy="58" r="7" fill="#14213d" stroke="#fff" stroke-width="2"/>
+
+<circle cx="80" cy="58" r="7" fill="#14213d" stroke="#fff" stroke-width="2"/>
+
+</svg>
+
+<span>حفارات ولوادر</span>
+
+</div>
+
+<div class="gcard">
+
+<svg viewBox="0 0 160 80" aria-hidden="true">
+
+<rect width="160" height="80" fill="#16284a"/>
+
+<rect x="0" y="62" width="160" height="18" fill="#2d3e5e"/>
+
+<path d="M22 46 L76 46 L86 24 L32 24 Z" fill="#e9a21b"/>
+
+<rect x="78" y="34" width="34" height="20" rx="3" fill="#f4f6fa"/>
+
+<rect x="96" y="38" width="12" height="9" rx="1.5" fill="#1f3864"/>
+
+<circle cx="38" cy="57" r="7" fill="#0d1426" stroke="#e9a21b" stroke-width="2"/>
+
+<circle cx="64" cy="57" r="7" fill="#0d1426" stroke="#e9a21b" stroke-width="2"/>
+
+<circle cx="98" cy="57" r="7" fill="#0d1426" stroke="#e9a21b" stroke-width="2"/>
+
+</svg>
+
+<span>قلابات ونقل ثقيل</span>
+
+</div>
+
+<div class="gcard">
+
+<svg viewBox="0 0 160 80" aria-hidden="true">
+
+<rect width="160" height="80" fill="#1f3864"/>
+
+<rect x="0" y="62" width="160" height="18" fill="#3a4c6e"/>
+
+<polygon points="35,62 55,22 75,62" fill="#e9a21b"/>
+
+<line x1="42" y1="48" x2="68" y2="48" stroke="#1f3864" stroke-width="3"/>
+
+<rect x="86" y="36" width="38" height="26" fill="#9fb3d9"/>
+
+<rect x="92" y="42" width="9" height="9" fill="#1f3864"/>
+
+<rect x="108" y="42" width="9" height="9" fill="#1f3864"/>
+
+</svg>
+
+<span>مواقع وإنشاءات</span>
+
+</div>
+
+</div>
+
+</section>`;
+
 }
+
+
 
 function alarmBanner(){
-  if(!alarmRinging)return '';
-  return `<section class="alarm-banner" role="alert">
-    <div class="row"><div><b>منبه الفجر (04:45 ص)</b><div style="font-size:14px">وقت الصحيان وبداية أذكار الصباح</div></div>
-    <button class="btn danger sm" data-act="stopalarm">إيقاف المنبه</button></div>
-  </section>`;
+
+if(!alarmRinging)return '';
+
+return `<section class="alarm-banner" role="alert">
+
+<div class="row"><div><b>منبه الفجر (04:45 ص)</b><div style="font-size:14px">وقت الصحيان وبداية أذكار الصباح</div></div>
+
+<button class="btn danger sm" data-act="stopalarm">إيقاف المنبه</button></div>
+
+</section>`;
+
 }
+
 function installCard(){
-  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
-  if(standalone)return '';
-  return `<section class="card">
-    <div class="row"><div><h2 style="margin:0">تثبيت كتطبيق على الموبايل</h2><div class="muted">يظهر بأيقونة مستقلة على الشاشة الرئيسية</div></div>
-    <button class="btn gold sm" data-act="installapp">تثبيت التطبيق</button></div>
-    <div class="install-box">على أندرويد/كروم: اضغط <b>تثبيت التطبيق</b> أو من قائمة المتصفح اختر <b>إضافة إلى الشاشة الرئيسية</b>. على آيفون/سفاري: اضغط <b>مشاركة</b> ثم <b>إضافة إلى الشاشة الرئيسية</b>.</div>
-  </section>`;
+
+const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+
+if(standalone)return '';
+
+return `<section class="card">
+
+<div class="row"><div><h2 style="margin:0">تثبيت كتطبيق على الموبايل</h2><div class="muted">يظهر بأيقونة مستقلة على الشاشة الرئيسية</div></div>
+
+<button class="btn gold sm" data-act="installapp">تثبيت التطبيق</button></div>
+
+<div class="install-box">على أندرويد/كروم: اضغط <b>تثبيت التطبيق</b> أو من قائمة المتصفح اختر <b>إضافة إلى الشاشة الرئيسية</b>. على آيفون/سفاري: اضغط <b>مشاركة</b> ثم <b>إضافة إلى الشاشة الرئيسية</b>.</div>
+
+</section>`;
+
 }
+
 function top(sub){return `<header class="top"><div class="shell"><div class="brand">الشروق للمقاولات<small>${esc(sub||'تطبيق السواقين')}</small></div><div class="logo" aria-hidden="true">ش</div></div></header>`}
+
 function tabbar(items,cur){return `<div class="tabbar"><nav>${items.map(i=>`<button data-act="tab" data-t="${i[0]}" class="${cur===i[0]?'on':''}" ${cur===i[0]?'aria-current="page"':''}>${ICON[i[2]]}<span>${i[1]}</span></button>`).join('')}</nav></div>`}
+
 function loginCard(){
- const drivers=Array.isArray(S.drivers)?S.drivers:[];
- const opts=drivers.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
- return `<section class="card"><h2>دخول السواق</h2><p class="muted" style="margin:0">اختار اسمك واكتب الرقم السري اللي اتسلمك من الشركة.</p>
- <form id="lf" autocomplete="off"><label for="lname">الاسم</label><select id="lname">${opts||'<option value="">لسه مفيش سواقين</option>'}</select>
- <label for="lpin">الرقم السري</label><input id="lpin" type="password" inputmode="numeric" autocomplete="off" placeholder="الرقم السري">
- <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="lrem" type="checkbox" checked style="width:20px;min-height:20px"> افتكرني على الموبايل ده</label>
- <div class="err" id="lerr" role="alert">${esc(loginErr)}</div><button class="btn" type="submit">دخول</button></form></section>`+contractingGallery()+installCard()}
+
+const drivers=Array.isArray(S.drivers)?S.drivers:[];
+
+const opts=drivers.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
+
+return `<section class="card"><h2>دخول السواق</h2><p class="muted" style="margin:0">اختار اسمك واكتب الرقم السري اللي اتسلمك من الشركة.</p>
+
+<form id="lf" autocomplete="off"><label for="lname">الاسم</label><select id="lname">${opts||'<option value="">لسه مفيش سواقين</option>'}</select>
+
+<label for="lpin">الرقم السري</label><input id="lpin" type="password" inputmode="numeric" autocomplete="off" placeholder="الرقم السري">
+
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="lrem" type="checkbox" checked style="width:20px;min-height:20px"> افتكرني على الموبايل ده</label>
+
+<div class="err" id="lerr" role="alert">${esc(loginErr)}</div><button class="btn" type="submit">دخول</button></form></section>`+contractingGallery()+installCard()}
+
 function foot(){return `<div class="foot">إدارة التطبيق: <span dir="ltr">${ADMIN_PHONE}</span> · <a href="#admin">لوحة الإدارة</a></div>`}
 
+
+
 const DTABS=[['home','حسابي','home'],['log','السجل','log'],['req','طلب','req'],['dua','أذكار','dua'],['contact','تواصل','tel']];
+
 function renderApp(){
- let body='';
- if(['home','log','req'].includes(tab)&&!me)body=loginCard();
- else if(tab==='home')body=pHome();
- else if(tab==='log')body=pLog();
- else if(tab==='req')body=pReq();
- else if(tab==='dua')body=pDua();
- else body=pContact();
- app.innerHTML=top(me?'أهلاً '+me.name:'تطبيق السواقين')+`<main class="shell">${alarmBanner()}${body}${foot()}</main>`+tabbar(DTABS,tab);
- if(tab==='req'&&me)bindReq();
+
+let body='';
+
+if(['home','log','req'].includes(tab)&&!me)body=loginCard();
+
+else if(tab==='home')body=pHome();
+
+else if(tab==='log')body=pLog();
+
+else if(tab==='req')body=pReq();
+
+else if(tab==='dua')body=pDua();
+
+else body=pContact();
+
+app.innerHTML=top(me?'أهلاً '+me.name:'تطبيق السواقين')+`<main class="shell">${alarmBanner()}${body}${foot()}</main>`+tabbar(DTABS,tab);
+
+if(tab==='req'&&me)bindReq();
+
 }
+
 function pHome(){
- const p=me.data,t=calc(p),mc=monthCounts(p,ymd(new Date()).slice(0,7));
- return `<section class="hero ${t.bal<0?'neg':''}"><div class="lbl">${t.bal<0?'عليك للشركة':'المتبقي ليك عند الشركة'}</div><div class="big">${money(Math.abs(t.bal))}<span>جنيه</span></div><div class="lbl" style="margin-top:6px">آخر تحديث: ${esc(S.updated||'2026-12-12')}</div></section>
- <div class="tiles"><div class="tile"><b>${money(t.earned+t.adj)}</b><span>إجمالي مستحقك</span></div><div class="tile"><b>${money(t.pay)}</b><span>اللي وصلك</span></div><div class="tile"><b>${money(p.rate)}</b><span>اليومية</span></div></div>
- <section class="card"><h2>الشهر ده</h2><div class="chips"><span class="chip s-p">حضور ${mc.p}</span><span class="chip s-h">نص يوم ${mc.h}</span><span class="chip s-a">غياب ${mc.a}</span><span class="chip s-l">إجازة ${mc.l}</span></div>
- <p class="muted" style="margin:10px 0 0">الإجازة ${p.leavePaid?'بأجر':'بدون أجر'}. نص اليوم بيتحسب نص يومية.</p></section>`+contractingGallery()+installCard()+`
- <button class="btn alt" onclick="window.print()">طباعة / حفظ كشف الحساب PDF</button>
- <button class="btn alt" data-act="logout">خروج من الحساب</button>`}
+
+const p=me.data,t=calc(p),mc=monthCounts(p,ymd(new Date()).slice(0,7));
+
+return `<section class="hero ${t.bal<0?'neg':''}"><div class="lbl">${t.bal<0?'عليك للشركة':'المتبقي ليك عند الشركة'}</div><div class="big">${money(Math.abs(t.bal))}<span>جنيه</span></div><div class="lbl" style="margin-top:6px">آخر تحديث: ${esc(S.updated||'2026-12-12')}</div></section>
+
+<div class="tiles"><div class="tile"><b>${money(t.earned+t.adj)}</b><span>إجمالي مستحقك</span></div><div class="tile"><b>${money(t.pay)}</b><span>اللي وصلك</span></div><div class="tile"><b>${money(p.rate)}</b><span>اليومية</span></div></div>
+
+<section class="card"><h2>الشهر ده</h2><div class="chips"><span class="chip s-p">حضور ${mc.p}</span><span class="chip s-h">نص يوم ${mc.h}</span><span class="chip s-a">غياب ${mc.a}</span><span class="chip s-l">إجازة ${mc.l}</span></div>
+
+<p class="muted" style="margin:10px 0 0">الإجازة ${p.leavePaid?'بأجر':'بدون أجر'}. نص اليوم بيتحسب نص يومية.</p></section>`+contractingGallery()+installCard()+`
+
+<button class="btn alt" onclick="window.print()">طباعة / حفظ كشف الحساب PDF</button>
+
+<button class="btn alt" data-act="logout">خروج من الحساب</button>`}
+
 function monthLabel(m){const [y,mo]=m.split('-');return ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+mo-1]+' '+y}
+
 function shiftMonth(m,n){const [y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+n,1);return ymd(d).slice(0,7)}
+
 function pLog(){
- const p=me.data;
- const nav=`<div class="row"><button class="btn alt sm" data-act="mon" data-n="-1" aria-label="الشهر اللي قبله">‹</button><b>${monthLabel(logM)}</b><button class="btn alt sm" data-act="mon" data-n="1" aria-label="الشهر اللي بعده">›</button></div>`;
- let body='';
- if(logSub==='att'){
-  const [y,mo]=logM.split('-').map(Number),first=new Date(y,mo-1,1),days=new Date(y,mo,0).getDate(),off=(first.getDay()+1)%7;
-  const map={};p.att.filter(x=>x.d.startsWith(logM)).forEach(x=>map[x.d]=x);
-  let cells=['س','ح','ن','ث','ر','خ','ج'].map(x=>`<div class="h">${x}</div>`).join('');
-  for(let i=0;i<off;i++)cells+='<div class="day empty"></div>';
-  for(let d=1;d<=days;d++){const k=logM+'-'+String(d).padStart(2,'0'),r=map[k];cells+=`<div class="day ${r?ST[r.s][1]:''}" title="${r?ST[r.s][0]:''}">${d}</div>`}
-  const mc=monthCounts(p,logM);
-  const notes=Object.values(map).filter(x=>x.n).sort((a,b)=>a.d<b.d?1:-1).map(x=>`<div class="li"><div><b>${fd(x.d)}</b><div class="n">${esc(x.n)}</div></div><span class="chip ${ST[x.s][1]}">${ST[x.s][0]}</span></div>`).join('');
-  body=`<section class="card">${nav}<div class="grid" style="margin-top:12px">${cells}</div>
-  <div class="chips" style="margin-top:12px"><span class="chip s-p">حضور ${mc.p}</span><span class="chip s-h">نص يوم ${mc.h}</span><span class="chip s-a">غياب ${mc.a}</span><span class="chip s-l">إجازة ${mc.l}</span></div></section>${notes?`<section class="card"><h3>ملاحظات</h3><div class="list">${notes}</div></section>`:''}`;
- }else{
-  const k=logSub==='pay'?'pay':'adj';
-  const rows=p[k].filter(x=>x.d.startsWith(logM)).sort((a,b)=>a.d<b.d?1:-1);
-  const tot=sum(rows);
-  body=`<section class="card">${nav}<div class="list" style="margin-top:8px">${rows.map(x=>`<div class="li"><div><b>${fd(x.d)}</b>${x.n?`<div class="n">${esc(x.n)}</div>`:''}</div><span class="amt ${k==='adj'?(x.a<0?'neg':'pos'):''}">${k==='adj'&&x.a>0?'+':''}${money(x.a)}</span></div>`).join('')||'<p class="muted">مفيش حاجة مسجلة في الشهر ده.</p>'}</div>
-  ${rows.length?`<div class="li" style="border-top:2px solid var(--line)"><b>الإجمالي</b><span class="amt">${money(tot)} جنيه</span></div>`:''}</section>`;
- }
- return `<div class="seg" role="tablist"><button data-act="sub" data-s="att" class="${logSub==='att'?'on':''}">الحضور</button><button data-act="sub" data-s="pay" class="${logSub==='pay'?'on':''}">الفلوس الواصلة</button><button data-act="sub" data-s="adj" class="${logSub==='adj'?'on':''}">إضافي وخصم</button></div>${body}`}
-function pReq(){
- const to=CONTACTS.map((c,i)=>`<button type="button" data-act="to" data-i="${i}" class="${reqTo===i?'on':''}">${esc(c.name)}</button>`).join('');
- return `<section class="card"><h2>طلب سلفة أو إجازة</h2><p class="muted" style="margin:0 0 10px">اختار المسؤول واكتب الطلب وادوس الزرار.</p><div class="seg" aria-label="ابعت لمين">${to}</div></section>
- <section class="card"><h2>طلب فلوس</h2><label for="ramt">المبلغ (جنيه)</label><input id="ramt" type="number" inputmode="numeric" min="0" placeholder="مثلاً 1000">
- <label for="rnote">ملاحظة (اختياري)</label><input id="rnote" type="text" placeholder="سبب الطلب"><a id="wa1" class="btn wa" target="_blank" rel="noopener" href="#" aria-disabled="true">ابعت الطلب على واتساب</a></section>
- <section class="card"><h2>طلب إجازة</h2><label for="lfrom">من يوم</label><input id="lfrom" type="date" value="${ymd(new Date())}"><label for="lto">إلى يوم</label><input id="lto" type="date" value="${ymd(new Date())}">
- <label for="lrs">السبب</label><input id="lrs" type="text" placeholder="سبب الإجازة"><a id="wa2" class="btn wa" target="_blank" rel="noopener" href="#" aria-disabled="true">ابعت الطلب على واتساب</a></section>`}
-function bindReq(){
- const n=me.name;
- const u=()=>{
-  const a=$('#ramt').value,note=$('#rnote').value.trim(),f=$('#lfrom').value,t=$('#lto').value,r=$('#lrs').value.trim();
-  const b1=$('#wa1'),b2=$('#wa2');
-  const ok1=Number(a)>0,ok2=f&&t&&r&&t>=f;
-  b1.setAttribute('aria-disabled',ok1?'false':'true');b2.setAttribute('aria-disabled',ok2?'false':'true');
-  b1.href=ok1?waLink(PH[reqTo],`السلام عليكم، أنا ${n}. عايز أطلب سلفة ${a} جنيه.${note?' السبب: '+note:''}`):'#';
-  b2.href=ok2?waLink(PH[reqTo],`السلام عليكم، أنا ${n}. عايز أطلب إجازة من ${f} إلى ${t}. السبب: ${r}`):'#';
- };
- ['#ramt','#rnote','#lfrom','#lto','#lrs'].forEach(s=>$(s).addEventListener('input',u));u();
+
+const p=me.data;
+
+const nav=`<div class="row"><button class="btn alt sm" data-act="mon" data-n="-1" aria-label="الشهر اللي قبله">‹</button><b>${monthLabel(logM)}</b><button class="btn alt sm" data-act="mon" data-n="1" aria-label="الشهر اللي بعده">›</button></div>`;
+
+let body='';
+
+if(logSub==='att'){
+
+const [y,mo]=logM.split('-').map(Number),first=new Date(y,mo-1,1),days=new Date(y,mo,0).getDate(),off=(first.getDay()+1)%7;
+
+const map={};p.att.filter(x=>x.d.startsWith(logM)).forEach(x=>map[x.d]=x);
+
+let cells=['س','ح','ن','ث','ر','خ','ج'].map(x=>`<div class="h">${x}</div>`).join('');
+
+for(let i=0;i<off;i++)cells+='<div class="day empty"></div>';
+
+for(let d=1;d<=days;d++){const k=logM+'-'+String(d).padStart(2,'0'),r=map[k];cells+=`<div class="day ${r?ST[r.s][1]:''}" title="${r?ST[r.s][0]:''}">${d}</div>`}
+
+const mc=monthCounts(p,logM);
+
+const notes=Object.values(map).filter(x=>x.n).sort((a,b)=>a.d<b.d?1:-1).map(x=>`<div class="li"><div><b>${fd(x.d)}</b><div class="n">${esc(x.n)}</div></div><span class="chip ${ST[x.s][1]}">${ST[x.s][0]}</span></div>`).join('');
+
+body=`<section class="card">${nav}<div class="grid" style="margin-top:12px">${cells}</div>
+
+<div class="chips" style="margin-top:12px"><span class="chip s-p">حضور ${mc.p}</span><span class="chip s-h">نص يوم ${mc.h}</span><span class="chip s-a">غياب ${mc.a}</span><span class="chip s-l">إجازة ${mc.l}</span></div></section>${notes?`<section class="card"><h3>ملاحظات</h3><div class="list">${notes}</div></section>`:''}`;
+
+}else{
+
+const k=logSub==='pay'?'pay':'adj';
+
+const rows=p[k].filter(x=>x.d.startsWith(logM)).sort((a,b)=>a.d<b.d?1:-1);
+
+const tot=sum(rows);
+
+body=`<section class="card">${nav}<div class="list" style="margin-top:8px">${rows.map(x=>`<div class="li"><div><b>${fd(x.d)}</b>${x.n?`<div class="n">${esc(x.n)}</div>`:''}</div><span class="amt ${k==='adj'?(x.a<0?'neg':'pos'):''}">${k==='adj'&&x.a>0?'+':''}${money(x.a)}</span></div>`).join('')||'<p class="muted">مفيش حاجة مسجلة في الشهر ده.</p>'}</div>
+
+${rows.length?`<div class="li" style="border-top:2px solid var(--line)"><b>الإجمالي</b><span class="amt">${money(tot)} جنيه</span></div>`:''}</section>`;
+
 }
+
+return `<div class="seg" role="tablist"><button data-act="sub" data-s="att" class="${logSub==='att'?'on':''}">الحضور</button><button data-act="sub" data-s="pay" class="${logSub==='pay'?'on':''}">الفلوس الواصلة</button><button data-act="sub" data-s="adj" class="${logSub==='adj'?'on':''}">إضافي وخصم</button></div>${body}`}
+
+function pReq(){
+
+const to=CONTACTS.map((c,i)=>`<button type="button" data-act="to" data-i="${i}" class="${reqTo===i?'on':''}">${esc(c.name)}</button>`).join('');
+
+return `<section class="card"><h2>طلب سلفة أو إجازة</h2><p class="muted" style="margin:0 0 10px">اختار المسؤول واكتب الطلب وادوس الزرار.</p><div class="seg" aria-label="ابعت لمين">${to}</div></section>
+
+<section class="card"><h2>طلب فلوس</h2><label for="ramt">المبلغ (جنيه)</label><input id="ramt" type="number" inputmode="numeric" min="0" placeholder="مثلاً 1000">
+
+<label for="rnote">ملاحظة (اختياري)</label><input id="rnote" type="text" placeholder="سبب الطلب"><a id="wa1" class="btn wa" target="_blank" rel="noopener" href="#" aria-disabled="true">ابعت الطلب على واتساب</a></section>
+
+<section class="card"><h2>طلب إجازة</h2><label for="lfrom">من يوم</label><input id="lfrom" type="date" value="${ymd(new Date())}"><label for="lto">إلى يوم</label><input id="lto" type="date" value="${ymd(new Date())}">
+
+<label for="lrs">السبب</label><input id="lrs" type="text" placeholder="سبب الإجازة"><a id="wa2" class="btn wa" target="_blank" rel="noopener" href="#" aria-disabled="true">ابعت الطلب على واتساب</a></section>`}
+
+function bindReq(){
+
+const n=me.name;
+
+const u=()=>{
+
+const a=$('#ramt').value,note=$('#rnote').value.trim(),f=$('#lfrom').value,t=$('#lto').value,r=$('#lrs').value.trim();
+
+const b1=$('#wa1'),b2=$('#wa2');
+
+const ok1=Number(a)>0,ok2=f&&t&&r&&t>=f;
+
+b1.setAttribute('aria-disabled',ok1?'false':'true');b2.setAttribute('aria-disabled',ok2?'false':'true');
+
+b1.href=ok1?waLink(PH[reqTo],`السلام عليكم، أنا ${n}. عايز أطلب سلفة ${a} جنيه.${note?' السبب: '+note:''}`):'#';
+
+b2.href=ok2?waLink(PH[reqTo],`السلام عليكم، أنا ${n}. عايز أطلب إجازة من ${f} إلى ${t}. السبب: ${r}`):'#';
+
+};
+
+['#ramt','#rnote','#lfrom','#lto','#lrs'].forEach(s=>$(s).addEventListener('input',u));u();
+
+}
+
+
 
 const DUA={
- am:[
-  {title:'آية الكرسي (بصوت الشيخ مشاري العفاسي)',text:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',count:1,audio:'https://everyayah.com/data/Alafasy_128kbps/002255.mp3'},
-  {title:'سورة الإخلاص (بصوت الشيخ مشاري العفاسي)',text:'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',count:3,audio:'https://server8.mp3quran.net/afs/112.mp3'},
-  {title:'سورة الفلق (بصوت الشيخ مشاري العفاسي)',text:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',count:3,audio:'https://server8.mp3quran.net/afs/113.mp3'},
-  {title:'سورة الناس (بصوت الشيخ مشاري العفاسي)',text:'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',count:3,audio:'https://server8.mp3quran.net/afs/114.mp3'},
-  {title:'أذكار الصباح كاملة (بصوت الشيخ مشاري العفاسي)',text:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',count:1,audio:'https://ia800300.us.archive.org/1/items/azkar_alafasy/01_azkar_alsabah.mp3'},
-  {title:'دعاء التحصين',text:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',count:3,audio:''},
-  {title:'دعاء الكفاية والتوكل',text:'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ',count:7,audio:''},
-  {title:'التسبيح',text:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',count:100,audio:''},
-  {title:'دعاء الرزق الطيب',text:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',count:1,audio:''}
- ],
- out:[
-  {title:'لما تخرج من البيت',text:'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',count:1,audio:''},
-  {title:'دعاء الخروج',text:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ',count:1,audio:''},
-  {title:'رزق حلال',text:'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ',count:1,audio:''}
- ],
- car:[
-  {title:'دعاء الركوب (بصوت الشيخ مشاري العفاسي)',text:'بِسْمِ اللَّهِ. الْحَمْدُ لِلَّهِ. سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ',count:1,audio:'https://everyayah.com/data/Alafasy_128kbps/043013.mp3'},
-  {title:'التكبير',text:'اللَّهُ أَكْبَرُ',count:3,audio:''},
-  {title:'دعاء السفر والعمل',text:'اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَٰذَا الْبِرَّ وَالتَّقْوَىٰ، وَمِنَ الْعَمَلِ مَا تَرْضَىٰ',count:1,audio:''},
-  {title:'تيسير الطريق',text:'اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَٰذَا وَاطْوِ عَنَّا بُعْدَهُ',count:1,audio:''}
- ]
-};
 
-function pDua(){
- const items=DUA[duaSet];
- const alarmBox=`<section class="card">
-   <div class="row"><div><h2 style="margin:0">منبه الفجر (04:45 ص)</h2><div class="muted">تنبيه تلقائي يوميًا الساعة 04:45 صباحًا بعد الفجر</div></div>
-   <button class="btn ${alarmEnabled?'gold':'alt'} sm" data-act="togglealarm">${alarmEnabled?'مفعّل':'متوقف'}</button></div>
-   <div class="who" style="margin-top:10px">
-     <button class="btn alt sm" data-act="testalarm">تجربة المنبه</button>
-     ${alarmRinging?'<button class="btn danger sm" data-act="stopalarm">إيقاف الرنين</button>':''}
-   </div>
- </section>`;
- return alarmBox+`<div class="seg"><button data-act="duaset" data-s="am" class="${duaSet==='am'?'on':''}">أذكار الصباح</button><button data-act="duaset" data-s="out" class="${duaSet==='out'?'on':''}">الخروج للشغل</button><button data-act="duaset" data-s="car" class="${duaSet==='car'?'on':''}">السواقة</button></div>
- ${items.map((it,i)=>{const k=duaSet+i,left=counts[k]==null?it.count:counts[k],isPlay=playingKey===k;
- return `<section class="card">${it.title?`<h3>${esc(it.title)}</h3>`:''}
- ${it.audio?'<div class="reciter-badge">تلاوة صوتية: الشيخ مشاري راشد العفاسي</div>':''}
- <div class="dua">${esc(it.text)}</div>
- <div class="row"><span class="dua-src">${it.count>1?'تتقال '+it.count+' مرة':'مرة واحدة'}</span>
- <div class="who"><button class="btn ${isPlay?'gold':'alt'} sm" data-act="speak" data-set="${duaSet}" data-idx="${i}" data-k="${k}">${isPlay?'إيقاف الصوت':'استماع'}</button>
- <button class="count ${left===0?'done':''}" data-act="cnt" data-k="${k}" data-n="${it.count}" aria-label="عدّاد">${left===0?'تم':left}</button></div></div></section>`}).join('')}
- <p class="muted" style="text-align:center;margin:0">اضغط "استماع" لتشغيل التلاوة أو الذكر صوتيًا.</p>`}
-function pContact(){
- return `<section class="card"><h2>للاستفسار والتواصل مع الشركة</h2><p class="muted" style="margin:0">اتصل أو ابعت واتساب لأي استفسار عن حسابك أو الشغل أو إدارة التطبيق.</p></section>`+
- CONTACTS.map(c=>`<section class="card"><h3>${esc(c.name)} · ${esc(c.role)}</h3><div class="num" dir="ltr">${c.phone}</div><div class="who"><a class="btn gold" href="tel:${c.phone}">اتصال</a><a class="btn wa" target="_blank" rel="noopener" href="${waLink(c.phone)}">واتساب</a><button class="btn alt" data-act="copy" data-v="${c.phone}">نسخ الرقم</button></div></section>`).join('')+contractingGallery();
-}
+am:[
 
-const OTABS=[['today','حضور اليوم','log'],['drivers','السواقين','users'],['pay','فلوس','cash'],['set','إعدادات','cog']];
-function newP(){return{rate:700,leavePaid:false,att:[],pay:[],adj:[]}}
-function oLogin(){
- app.innerHTML=top('لوحة الإدارة')+`<main class="shell"><section class="card"><h2>دخول الإدارة</h2><p class="muted" style="margin:0 0 8px">رقم إدارة التطبيق للتحكم في حسابات السواقين: <b dir="ltr">${ADMIN_PHONE}</b></p><form id="of" autocomplete="off"><label for="opin">الرقم السري للإدارة</label><input id="opin" type="password" inputmode="numeric" autocomplete="off"><div class="err" id="oerr" role="alert">${esc(loginErr)}</div><button class="btn" type="submit">دخول</button></form></section><div class="foot"><a href="#" data-act="toapp">رجوع لتطبيق السواقين</a></div></main>`;
-}
-function renderOwner(){
- let body='';
- if(otab==='today')body=oToday();else if(otab==='drivers')body=odrv?oDetail():oDrivers();else if(otab==='pay')body=oPay();else body=oSet();
- app.innerHTML=`<header class="top"><div class="shell"><div class="brand">لوحة الإدارة<small>الشروق للمقاولات · ${ADMIN_PHONE}</small></div><button class="btn ${dirty?'gold':'alt'} sm" data-act="publish" id="pub">${dirty?'<span class="dot"></span>':''}نشر التحديث</button></div></header><main class="shell">${alarmBanner()}${body}</main>`+tabbar(OTABS,otab);
-}
-function oToday(){
- if(!O.drivers.length)return `<section class="card"><p>ضيف السواقين الأول من تبويب السواقين.</p></section>`;
- const rows=O.drivers.map(d=>{const r=d.att.find(x=>x.d===odate);return `<div class="li" style="flex-wrap:wrap"><b>${esc(d.name)}</b><div class="chips">${Object.keys(ST).map(k=>`<button class="chip ${r&&r.s===k?ST[k][1]:''}" style="border:1.5px solid var(--line);cursor:pointer;min-height:40px;background:${r&&r.s===k?'':'transparent'}" data-act="mark" data-d="${d.id}" data-s="${k}" aria-pressed="${r&&r.s===k}">${ST[k][0]}</button>`).join('')}</div></div>`}).join('');
- return `<section class="card"><label for="odate" style="margin-top:0">التاريخ</label><input id="odate" type="date" value="${odate}"><button class="btn alt" data-act="allp">سجّل حضور للي مالوش تسجيل في اليوم ده</button></section><section class="card"><div class="list">${rows}</div></section><p class="muted" style="text-align:center">بعد ما تخلص ادوس "نشر التحديث" فوق.</p>`}
-function oDrivers(){
- return `<section class="card"><h2>سواق جديد</h2><label for="nn">الاسم</label><input id="nn" type="text"><label for="np">الرقم السري (6 أرقام)</label><input id="np" type="text" inputmode="numeric" maxlength="6"><label for="nr">اليومية (جنيه)</label><input id="nr" type="number" inputmode="numeric" value="700"><div class="err" id="nerr" role="alert"></div><button class="btn" data-act="adddrv">إضافة السواق</button></section>`+
- O.drivers.map(d=>{const t=calc(d);return `<section class="card"><div class="row"><div><b>${esc(d.name)}</b><div class="n muted">اليومية ${money(d.rate)}</div></div><div style="text-align:left"><div class="amt">${money(t.bal)}</div><div class="n muted">المتبقي</div></div></div><button class="btn alt" data-act="open" data-d="${d.id}">فتح الحساب</button></section>`}).join('')}
-function oDetail(){
- const d=O.drivers.find(x=>x.id===odrv);if(!d){odrv=null;return oDrivers()}
- const t=calc(d);
- const lst=(k,title)=>{const r=d[k].map((x,i)=>({x,i})).sort((a,b)=>a.x.d<b.x.d?1:-1).slice(0,12);return `<section class="card"><h3>${title} (آخر ${r.length})</h3><div class="list">${r.map(({x,i})=>`<div class="li"><div><b>${fd(x.d)}</b><div class="n">${k==='att'?ST[x.s][0]:money(x.a)}${x.n?' - '+esc(x.n):''}</div></div><button class="x" data-act="del" data-k="${k}" data-i="${i}" aria-label="حذف">✕</button></div>`).join('')||'<p class="muted">فاضي</p>'}</div></section>`};
- return `<button class="btn alt sm" data-act="back">‹ رجوع</button>
- <section class="card"><div class="row"><h2 style="margin:0">${esc(d.name)}</h2><b class="amt">${money(t.bal)}</b></div><p class="muted" style="margin:4px 0 0">مستحق ${money(t.earned+t.adj)} - واصل ${money(t.pay)}</p></section>
- <section class="card"><h2>بيانات السواق</h2><label for="en">الاسم</label><input id="en" value="${esc(d.name)}"><label for="ep">الرقم السري</label><input id="ep" value="${esc(d.pin||'')}" inputmode="numeric" maxlength="6"><label for="er">اليومية</label><input id="er" type="number" value="${d.rate}">
- <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="el" type="checkbox" ${d.leavePaid?'checked':''} style="width:20px;min-height:20px"> الإجازة بأجر</label><div class="err" id="eerr"></div><button class="btn" data-act="savedrv">حفظ البيانات</button></section>
- <section class="card"><h2>تسجيل حضور</h2><label for="ad">التاريخ</label><input id="ad" type="date" value="${odate}"><label for="as">الحالة</label><select id="as">${Object.keys(ST).map(k=>`<option value="${k}">${ST[k][0]}</option>`).join('')}</select><label for="an">ملاحظة</label><input id="an"><button class="btn" data-act="addatt">تسجيل</button></section>
- <section class="card"><h2>فلوس وصلته</h2><label for="pd">التاريخ</label><input id="pd" type="date" value="${ymd(new Date())}"><label for="pa">المبلغ</label><input id="pa" type="number" inputmode="numeric"><label for="pn">ملاحظة</label><input id="pn"><button class="btn gold" data-act="addpay">تسجيل دفعة</button></section>
- <section class="card"><h2>إضافي أو خصم</h2><label for="jd">التاريخ</label><input id="jd" type="date" value="${ymd(new Date())}"><label for="jt">النوع</label><select id="jt"><option value="1">إضافي (يزود)</option><option value="-1">خصم (ينقص)</option></select><label for="ja">المبلغ</label><input id="ja" type="number" inputmode="numeric"><label for="jn">السبب</label><input id="jn"><button class="btn" data-act="addadj">تسجيل</button></section>
- ${lst('att','الحضور')}${lst('pay','الفلوس الواصلة')}${lst('adj','الإضافي والخصم')}
- <section class="card"><details><summary>حذف السواق</summary><p class="muted">هيتمسح حسابه كله بعد النشر.</p><button class="btn" style="background:var(--bad)" data-act="deldrv">تأكيد الحذف</button></details></section>`}
-function oPay(){
- if(!O.drivers.length)return `<section class="card"><p>ضيف السواقين الأول.</p></section>`;
- const opts=O.drivers.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');
- const all=[];O.drivers.forEach(d=>d.pay.forEach(x=>all.push({who:d.name,...x})));all.sort((a,b)=>a.d<b.d?1:-1);
- return `<section class="card"><h2>تسجيل دفعة</h2><label for="qd">السواق</label><select id="qd">${opts}</select><label for="qt">التاريخ</label><input id="qt" type="date" value="${ymd(new Date())}"><label for="qa">المبلغ</label><input id="qa" type="number" inputmode="numeric"><label for="qn">ملاحظة</label><input id="qn"><button class="btn gold" data-act="qpay">تسجيل</button></section>
- <section class="card"><h3>آخر الدفعات</h3><div class="list">${all.slice(0,15).map(x=>`<div class="li"><div><b>${esc(x.who)}</b><div class="n">${fd(x.d)}${x.n?" - "+esc(x.n):""}</div></div><span class="amt">${money(x.a)}</span></div>`).join('')||'<p class="muted">لسه مفيش دفعات.</p>'}}</div></section>`}
-function oSet(){
- return `<section class="card"><h2>الرقم السري للإدارة</h2><p class="muted" style="margin:0 0 8px">رقم إدارة التطبيق: <b dir="ltr">${ADMIN_PHONE}</b></p><label for="op1">رقم سري جديد (6 أرقام)</label><input id="op1" type="text" inputmode="numeric" maxlength="6"><div class="err" id="oserr"></div><button class="btn" data-act="chpin">تغيير الرقم السري</button></section>
- <section class="card"><h2>منبه الفجر (04:45 ص)</h2><p class="muted" style="margin:0 0 8px">منبه تلقائي يوميًا الساعة 04:45 صباحًا بعد الفجر.</p><div class="who"><button class="btn ${alarmEnabled?'gold':'alt'}" data-act="togglealarm">${alarmEnabled?'المنبه مفعّل (إيقاف)':'المنبه متوقف (تفعيل)'}</button><button class="btn alt" data-act="testalarm">تجربة صوت المنبه</button></div></section>
- <section class="card"><h2>حفظ وتصدير نسخة من التطبيق</h2><p class="muted" style="margin:0 0 8px">تقدر تنزل نسخة كاملة من التطبيق بالبيانات المحدثة كملف HTML أو تحفظ كشف PDF.</p><div class="who"><button class="btn gold" data-act="dlhtml">تحميل ملف التطبيق (HTML)</button><button class="btn alt" onclick="window.print()">حفظ كشف PDF</button></div></section>
- <section class="card"><button class="btn alt" data-act="oout">خروج من لوحة الإدارة</button></section>`}
-function need(){dirty=true}
-function cv(id){const e=$('#'+id);return e?e.value:''}
+{title:'آية الكرسي (بصوت الشيخ مشاري العفاسي)',text:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',count:1,audio:'https://everyayah.com/data/Alafasy_128kbps/002255.mp3'},
 
-async function buildCurrentDoc(){
-  if(O && OP){
-    const drivers=[];
-    for(const d of O.drivers){const {id,name,pin,...rest}=d;drivers.push({id,name,blob:await seal(rest,pin)})}
-    const owner=await seal(O,OP);
-    return {v:1,updated:ymd(new Date()),drivers,owner};
-  }
-  return S;
-}
-async function downloadSelfHtml(){
-  const st=await buildCurrentDoc();
-  const clone=document.documentElement.cloneNode(true);
-  clone.querySelector('#state').textContent=JSON.stringify(st).replace(/</g,'\u003c');
-  clone.querySelector('#app').innerHTML='';
-  const html='<!doctype html>
-'+clone.outerHTML;
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='index.html';
-  a.click();
-  toast('تم تحميل ملف index.html');
-}
-async function publish(){
- if(busy)return;busy=true;const b=$('#pub');if(b){b.textContent='جاري الحفظ...';b.disabled=true}
- try{
-  const st=await buildCurrentDoc();
-  dirty=false;S=st;
-  await downloadSelfHtml();
- }catch(e){toast('حدث خطأ أثناء الحفظ')}
- busy=false;if(mode==='owner')renderOwner();
-}
+{title:'سورة الإخلاص (بصوت الشيخ مشاري العفاسي)',text:'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',count:3,audio:'https://server8.mp3quran.net/afs/112.mp3'},
 
-async function login(){
- const id=cv('lname'),pin=normPin(cv('lpin')),d=(S.drivers||[]).find(x=>x.id===id);
- if(!d||!pin){loginErr='اختار اسمك واكتب الرقم السري';render();return}
- const btn=document.querySelector('#lf .btn');if(btn){btn.disabled=true;btn.textContent='لحظة...'}
- try{const data=await unseal(d.blob,pin);me={id:d.id,name:d.name,data};loginErr='';
-  if($('#lrem')&&$('#lrem').checked)store.set('shorouk.me',JSON.stringify({id,pin}));render();
- }catch(e){loginErr='الرقم السري غلط';render()}
-}
-async function ownerLogin(pin,silent){
- try{O=await unseal(S.owner,pin);OP=pin;mode='owner';loginErr='';sess.set('shorouk.op',pin);renderOwner();return true}
- catch(e){if(!silent){loginErr='الرقم السري غلط';oLogin()}return false}
-}
-function render(){if(mode==='app')renderApp();else if(mode==='olog')oLogin();else renderOwner()}
-const A={
- tab(d){if(mode==='app'){tab=d.t}else{otab=d.t;odrv=null}render();window.scrollTo(0,0)},
- logout(){me=null;store.del('shorouk.me');tab='home';render()},
- mon(d){logM=shiftMonth(logM,+d.n);render()},
- sub(d){logSub=d.s;render()},
- to(d){reqTo=+d.i;render()},
- duaset(d){stopAllAudio();duaSet=d.s;render()},
- cnt(d){const left=counts[d.k]==null?+d.n:counts[d.k];if(left>0)counts[d.k]=left-1;else counts[d.k]=+d.n;render()},
- speak(d){const item=DUA[d.set][+d.idx];if(item)playDhikrAudio(item,d.k)},
- togglealarm(){alarmEnabled=!alarmEnabled;store.set('shorouk.alarm.on',alarmEnabled?'1':'0');if(!alarmEnabled&&alarmRinging)stopAlarm();else render();toast(alarmEnabled?'تم تفعيل منبه 04:45 ص':'تم إيقاف منبه 04:45 ص')},
- testalarm(){triggerFajrAlarm(true)},
- stopalarm(){stopAlarm()},
- installapp(){promptInstallApp()},
- dlhtml(){downloadSelfHtml()},
- copy(d){copy(d.v)},
- toapp(){location.hash='';mode='app';render()},
- publish(){publish()},
- mark(d){const p=O.drivers.find(x=>x.id===d.d);const i=p.att.findIndex(x=>x.d===odate);if(i>=0&&p.att[i].s===d.s)p.att.splice(i,1);else{if(i>=0)p.att.splice(i,1);p.att.push({d:odate,s:d.s})}need();renderOwner()},
- allp(){O.drivers.forEach(p=>{if(!p.att.some(x=>x.d===odate))p.att.push({d:odate,s:'p'})});need();renderOwner()},
- adddrv(){const n=cv('nn').trim(),pin=normPin(cv('np')),r=+cv('nr');if(!n||pin.length<6||!(r>0)){$('#nerr').textContent='اكتب الاسم ورقم سري 6 أرقام واليومية';return}
-  O.drivers.push({id:uid(),name:n,pin,...newP(),rate:r});need();renderOwner()},
- open(d){odrv=d.d;renderOwner();window.scrollTo(0,0)},
- back(){odrv=null;renderOwner()},
- savedrv(){const d=O.drivers.find(x=>x.id===odrv),pin=normPin(cv('ep'));if(!cv('en').trim()||pin.length<6||!(+cv('er')>0)){$('#eerr').textContent='الاسم والرقم السري (6 أرقام) واليومية لازم يتكتبوا';return}
-  d.name=cv('en').trim();d.pin=pin;d.rate=+cv('er');d.leavePaid=$('#el').checked;need();toast('اتحفظ، ادوس نشر التحديث');renderOwner()},
- addatt(){const d=O.drivers.find(x=>x.id===odrv),dt=cv('ad');if(!dt)return;const i=d.att.findIndex(x=>x.d===dt);if(i>=0)d.att.splice(i,1);d.att.push({d:dt,s:cv('as'),n:cv('an').trim()||undefined});need();renderOwner()},
- addpay(){const d=O.drivers.find(x=>x.id===odrv),a=+cv('pa');if(!(a>0)||!cv('pd'))return;d.pay.push({d:cv('pd'),a,n:cv('pn').trim()||undefined});need();renderOwner()},
- addadj(){const d=O.drivers.find(x=>x.id===odrv),a=+cv('ja');if(!(a>0)||!cv('jd'))return;d.adj.push({d:cv('jd'),a:a*(+cv('jt')),n:cv('jn').trim()||undefined});need();renderOwner()},
- del(d){const p=O.drivers.find(x=>x.id===odrv);p[d.k].splice(+d.i,1);need();renderOwner()},
- deldrv(){O.drivers=O.drivers.filter(x=>x.id!==odrv);odrv=null;need();renderOwner()},
- qpay(){const d=O.drivers.find(x=>x.id===cv('qd')),a=+cv('qa');if(!d||!(a>0)||!cv('qt'))return;d.pay.push({d:cv('qt'),a,n:cv('qn').trim()||undefined});need();renderOwner();toast('اتسجلت')},
- chpin(){const p=normPin(cv('op1'));if(p.length<6){$('#oserr').textContent='الرقم السري لازم يكون 6 أرقام';return}OP=p;sess.set('shorouk.op',p);need();toast('اتغير، ادوس نشر التحديث');renderOwner()},
- oout(){sess.del('shorouk.op');O=null;OP=null;mode='app';location.hash='';render()}
-};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=A[b.dataset.act];if(f){if(b.tagName==='A'&&b.getAttribute('href')==='#')e.preventDefault();f(b.dataset)}});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='lf')login();else if(e.target.id==='of')ownerLogin(normPin(cv('opin')))});
-document.addEventListener('change',e=>{if(e.target.id==='odate'){odate=e.target.value||odate;renderOwner()}});
-function route(){if(location.hash==='#admin'){mode=O?'owner':'olog';render();if(!O){const p=sess.get('shorouk.op');if(p)ownerLogin(p,true)}}else if(mode!=='app'){mode='app';render()}}
-window.addEventListener('hashchange',route);
-setInterval(checkFajrAlarm,15000);
-(async function init(){
- setupPWA();
- route();
- checkFajrAlarm();
- if(mode==='app'){render();
-  try{const r=JSON.parse(store.get('shorouk.me')||'null');if(r){const d=(S.drivers||[]).find(x=>x.id===r.id);if(d){me={id:d.id,name:d.name,data:await unseal(d.blob,r.pin)};render()}}}catch(e){store.del('shorouk.me')}}
-})();
-})();
-</script>
-</body>
-</html>
+{title:'سورة الفلق (بصوت الشيخ مشاري العفاسي)',text:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',count:3,audio:'https://server8.mp3quran.net/afs/113.mp3'},
+
+{title:'سورة الناس (بصوت الشيخ مشاري العفاسي)',text:'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',count:3,audio:'https://server8.mp3quran.net/afs/114.mp3'},
+
+{title:'أذك
