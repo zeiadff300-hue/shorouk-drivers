@@ -22,7 +22,7 @@
       margin: 0;
       background: linear-gradient(180deg, #070c17 0%, var(--bg) 100%);
       color: var(--text);
-      padding-bottom: 48px;
+      padding-bottom: 52px;
     }
     .app { max-width: 460px; margin: 0 auto; padding: 12px; }
     .header {
@@ -351,10 +351,10 @@
       <div id="adminLoginBox" class="card">
         <h2>دخول حساب الإدارة</h2>
         <label>رقم الإدارة</label>
-        <input id="adminPhoneInput" type="text" placeholder="01098826286" />
+        <input id="adminPhoneInput" type="tel" inputmode="numeric" placeholder="01098826286" />
 
         <label>الرقم السري</label>
-        <input id="adminPinInput" type="password" placeholder="أدخل الرقم السري" />
+        <input id="adminPinInput" type="password" inputmode="numeric" placeholder="123489" />
 
         <button class="btn btn-primary" onclick="loginAdmin()">دخول الإدارة</button>
       </div>
@@ -428,7 +428,7 @@
       }
     };
 
-    let state = JSON.parse(localStorage.getItem("shorouk_interactive_v1")) || {
+    let state = JSON.parse(localStorage.getItem("shorouk_interactive_v2")) || {
       dayRate: 600,
       overtimeRate: 75,
       drivers: [
@@ -463,8 +463,16 @@
       ]
     };
 
+    function normalizeDigits(str) {
+      const arabicMap = { "٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9" };
+      return String(str || "")
+        .replace(/[٠-٩]/g, d => arabicMap[d])
+        .replace(/\s+/g, "")
+        .trim();
+    }
+
     function saveState() {
-      localStorage.setItem("shorouk_interactive_v1", JSON.stringify(state));
+      localStorage.setItem("shorouk_interactive_v2", JSON.stringify(state));
     }
 
     function showToast(msg) {
@@ -662,255 +670,3 @@
     function toggleAlarm(id) {
       const al = state.alarms.find(a => a.id === id);
       if (al) {
-        al.enabled = !al.enabled;
-        saveState();
-        renderAlarms();
-      }
-    }
-
-    function deleteAlarm(id) {
-      state.alarms = state.alarms.filter(a => a.id !== id);
-      saveState();
-      renderAlarms();
-      showToast("تم حذف المنبه");
-    }
-
-    function renderAlarms() {
-      const list = document.getElementById("alarmsList");
-      list.innerHTML = state.alarms.length ? "" : `<div class="item-sub">لا توجد منبهات مضافة</div>`;
-      state.alarms.forEach(al => {
-        const div = document.createElement("div");
-        div.className = "item-box";
-        div.innerHTML = `
-          <div class="item-top">
-            <div><strong>⏰ ${al.time} — ${al.title}</strong></div>
-            <div style="display:flex; gap:6px;">
-              <button class="mini-btn ${al.enabled ? "" : "secondary"}" onclick="toggleAlarm('${al.id}')">${al.enabled ? "مفعل" : "موقوف"}</button>
-              <button class="mini-btn secondary" onclick="deleteAlarm('${al.id}')">حذف</button>
-            </div>
-          </div>
-        `;
-        list.appendChild(div);
-      });
-    }
-
-    setInterval(() => {
-      const now = new Date();
-      document.getElementById("liveClock").textContent = now.toLocaleTimeString("ar-EG");
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      const currentHM = `${hh}:${mm}`;
-      const todayKey = `${now.toDateString()}_${currentHM}`;
-
-      state.alarms.forEach(al => {
-        if (al.enabled && al.time === currentHM && al.lastTriggered !== todayKey) {
-          al.lastTriggered = todayKey;
-          saveState();
-          playBeep(2.0);
-          showToast(`⏰ حان وقت المنبه: ${al.title}`);
-        }
-      });
-    }, 1000);
-
-    function loginAdmin() {
-      const phone = document.getElementById("adminPhoneInput").value.trim();
-      const pin = document.getElementById("adminPinInput").value.trim();
-      if (phone === ADMIN_PHONE && pin === ADMIN_PIN) {
-        document.getElementById("adminLoginBox").classList.add("hidden");
-        document.getElementById("adminPanel").classList.remove("hidden");
-        document.getElementById("dayRateInput").value = state.dayRate;
-        document.getElementById("otRateInput").value = state.overtimeRate;
-        renderAdminRequests();
-        showToast("تم الدخول إلى حساب الإدارة");
-      } else {
-        showToast("بيانات الإدارة غير صحيحة");
-      }
-    }
-
-    function logoutAdmin() {
-      document.getElementById("adminLoginBox").classList.remove("hidden");
-      document.getElementById("adminPanel").classList.add("hidden");
-      document.getElementById("adminPhoneInput").value = "";
-      document.getElementById("adminPinInput").value = "";
-    }
-
-    function decideMoneyRequest(reqId, approve) {
-      const req = state.moneyRequests.find(r => r.id === reqId);
-      if (!req || req.status !== "pending") return;
-      req.status = approve ? "approved" : "rejected";
-      if (approve) {
-        const driver = state.drivers.find(d => d.id === req.driverId);
-        if (driver) {
-          driver.paid += req.amount;
-          driver.logs.push({
-            title: "صرف سلفة / دفعة معتمدة",
-            sub: req.reason,
-            amount: `-${req.amount} ج`
-          });
-        }
-      }
-      saveState();
-      renderAdminRequests();
-      refreshAll();
-      showToast(approve ? "تم اعتماد وصرف المبلغ للسائق" : "تم رفض طلب الفلوس");
-    }
-
-    function decideLeaveRequest(reqId, approve) {
-      const req = state.leaveRequests.find(r => r.id === reqId);
-      if (!req || req.status !== "pending") return;
-      req.status = approve ? "approved" : "rejected";
-      if (approve) {
-        const driver = state.drivers.find(d => d.id === req.driverId);
-        if (driver) {
-          driver.logs.push({
-            title: `إجازة معتمدة (${req.days} يوم)`,
-            sub: `من ${req.start} — ${req.reason}`,
-            amount: "إجازة"
-          });
-        }
-      }
-      saveState();
-      renderAdminRequests();
-      refreshAll();
-      showToast(approve ? "تمت الموافقة على الإجازة" : "تم رفض طلب الإجازة");
-    }
-
-    function renderAdminRequests() {
-      const mBox = document.getElementById("adminPendingMoney");
-      const lBox = document.getElementById("adminPendingLeave");
-
-      const pendingM = state.moneyRequests.filter(r => r.status === "pending");
-      mBox.innerHTML = `<div class="item-sub" style="margin-bottom:6px;">طلبات الفلوس (${pendingM.length} قيد المراجعة):</div>`;
-      if (!pendingM.length) mBox.innerHTML += `<div class="item-box item-sub">لا توجد طلبات فلوس معلقة</div>`;
-      pendingM.forEach(r => {
-        const div = document.createElement("div");
-        div.className = "item-box";
-        div.innerHTML = `
-          <div><strong>${r.driverName}</strong> — <span class="amber">${r.amount.toLocaleString()} ج</span></div>
-          <div class="item-sub">${r.reason} (${r.date})</div>
-          <div class="action-row">
-            <button class="btn btn-success" style="margin-bottom:0;" onclick="decideMoneyRequest('${r.id}', true)">موافقة وصرف</button>
-            <button class="btn btn-danger" style="margin-bottom:0;" onclick="decideMoneyRequest('${r.id}', false)">رفض</button>
-          </div>
-        `;
-        mBox.appendChild(div);
-      });
-
-      const pendingL = state.leaveRequests.filter(r => r.status === "pending");
-      lBox.innerHTML = `<div class="item-sub" style="margin-top:10px; margin-bottom:6px;">طلبات الإجازة (${pendingL.length} قيد المراجعة):</div>`;
-      if (!pendingL.length) lBox.innerHTML += `<div class="item-box item-sub">لا توجد طلبات إجازة معلقة</div>`;
-      pendingL.forEach(r => {
-        const div = document.createElement("div");
-        div.className = "item-box";
-        div.innerHTML = `
-          <div><strong>${r.driverName}</strong> — <span class="info">${r.days} يوم</span></div>
-          <div class="item-sub">من ${r.start} — ${r.reason}</div>
-          <div class="action-row">
-            <button class="btn btn-success" style="margin-bottom:0;" onclick="decideLeaveRequest('${r.id}', true)">موافقة</button>
-            <button class="btn btn-danger" style="margin-bottom:0;" onclick="decideLeaveRequest('${r.id}', false)">رفض</button>
-          </div>
-        `;
-        lBox.appendChild(div);
-      });
-    }
-
-    function saveRates() {
-      const dayR = Number(document.getElementById("dayRateInput").value);
-      const otR = Number(document.getElementById("otRateInput").value);
-      if (dayR > 0) state.dayRate = dayR;
-      if (otR >= 0) state.overtimeRate = otR;
-      saveState();
-      refreshAll();
-      showToast("تم تحديث الأسعار والساعة الإضافية");
-    }
-
-    function addNewDriver() {
-      const name = document.getElementById("newDriverName").value.trim();
-      if (!name) {
-        showToast("اكتب اسم السائق أولاً");
-        return;
-      }
-      const newId = "d_" + Date.now();
-      state.drivers.push({ id: newId, name, workDays: 0, otHours: 0, paid: 0, logs: [] });
-      document.getElementById("newDriverName").value = "";
-      saveState();
-      populateDriversSelect();
-      document.getElementById("driverSelect").value = newId;
-      refreshAll();
-      showToast("تمت إضافة السائق بنجاح");
-    }
-
-    function addMovement() {
-      const d = getCurrentDriver();
-      const type = document.getElementById("moveType").value;
-      const amt = Number(document.getElementById("moveAmount").value) || 0;
-      const note = document.getElementById("moveNote").value.trim() || "تسجيل الإدارة";
-
-      if (type === "work") {
-        const days = amt || 1;
-        d.workDays += days;
-        d.logs.push({ title: `حضور (${days} يوم)`, sub: note, amount: `+${(days * state.dayRate)} ج` });
-      } else if (type === "overtime") {
-        d.otHours += amt;
-        d.logs.push({ title: `ساعات إضافية (${amt} ساعة)`, sub: note, amount: `+${(amt * state.overtimeRate)} ج` });
-      } else if (type === "leave") {
-        const days = amt || 1;
-        d.logs.push({ title: `نزول إجازة (${days} يوم)`, sub: note, amount: "إجازة" });
-      } else if (type === "payment") {
-        d.paid += amt;
-        d.logs.push({ title: "تسليم فلوس / دفعة", sub: note, amount: `-${amt} ج` });
-      }
-
-      document.getElementById("moveAmount").value = "";
-      document.getElementById("moveNote").value = "";
-      saveState();
-      refreshAll();
-      showToast("تم تسجيل الحركة وتحديث الرصيد");
-    }
-
-    function playAzkar() {
-      const mode = document.getElementById("reciterSelect").value;
-      const player = document.getElementById("azkarPlayer");
-      const status = document.getElementById("audioStatus");
-      stopAzkar(true);
-
-      if (mode === "tts" && "speechSynthesis" in window) {
-        const text = document.getElementById("duaText").textContent.trim();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "ar-SA";
-        utter.rate = 0.95;
-        status.textContent = "جاري القراءة الصوتية...";
-        utter.onend = () => { status.textContent = "انتهت القراءة"; };
-        window.speechSynthesis.speak(utter);
-        return;
-      }
-
-      const chosen = AUDIO_STREAMS[mode];
-      status.textContent = `جاري التشغيل بصوت ${chosen.label}...`;
-      player.src = chosen.url;
-      player.play().catch(() => {
-        status.textContent = "تعذر التشغيل المباشر؛ جرب القراءة الفورية";
-      });
-    }
-
-    function stopAzkar(silent = false) {
-      const player = document.getElementById("azkarPlayer");
-      const status = document.getElementById("audioStatus");
-      player.pause();
-      player.currentTime = 0;
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      if (!silent) status.textContent = "تم الإيقاف";
-    }
-
-    function refreshAll() {
-      renderAccount();
-      renderMoneyTab();
-      renderLeaveTab();
-      renderAlarms();
-    }
-
-    populateDriversSelect();
-    refreshAll();
-  </script>
-</body>
-</html>
