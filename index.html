@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg: #070d19;
-      --card: rgba(18, 28, 46, 0.92);
-      --card-2: rgba(30, 44, 70, 0.9);
+      --card: rgba(18, 28, 46, 0.94);
+      --card-2: rgba(30, 44, 70, 0.92);
       --accent: #f59e0b;
       --accent-2: #fbbf24;
       --text: #f8fafc;
@@ -16,7 +16,7 @@
       --success: #22c55e;
       --danger: #ef4444;
       --info: #38bdf8;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.12);
     }
     * {
       box-sizing: border-box;
@@ -29,7 +29,7 @@
       background:
         linear-gradient(180deg, rgba(7, 13, 25, 0.86) 0%, rgba(11, 19, 36, 0.94) 55%, rgba(7, 13, 25, 0.98) 100%),
         url("https://www-assets.liebherr.com/media/bu-media/lhbu-corp/images/about-liebherr/portrait/divisions/product-segments-stages/lh-corp_produktsegment_emt_stage_w1920.jpg") center / cover fixed no-repeat;
-      padding-bottom: 56px;
+      padding-bottom: 60px;
     }
     .app {
       max-width: 470px;
@@ -38,7 +38,7 @@
     }
     .hero {
       position: relative;
-      border: 1px solid rgba(245, 158, 11, 0.28);
+      border: 1px solid rgba(245, 158, 11, 0.32);
       border-radius: 22px;
       padding: 16px;
       margin-bottom: 12px;
@@ -68,7 +68,7 @@
       color: #e2e8f0;
     }
     .pill-tag {
-      background: rgba(245, 158, 11, 0.2);
+      background: rgba(245, 158, 11, 0.22);
       color: var(--accent-2);
       border: 1px solid rgba(245, 158, 11, 0.45);
       padding: 4px 10px;
@@ -78,7 +78,7 @@
     }
     .session-bar {
       margin-top: 12px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px 12px;
@@ -95,7 +95,7 @@
       border-radius: 20px;
       padding: 15px;
       margin-bottom: 12px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
     }
     .card h2 {
       margin: 0 0 10px;
@@ -117,7 +117,7 @@
       font-weight: 700;
       font-size: 0.78rem;
       cursor: pointer;
-      transition: 0.15s ease;
+      touch-action: manipulation;
     }
     .tab-btn.active {
       background: var(--accent);
@@ -175,6 +175,7 @@
       font-size: 0.88rem;
       cursor: pointer;
       margin-bottom: 8px;
+      touch-action: manipulation;
     }
     .btn-primary { background: var(--accent); color: #0f172a; }
     .btn-success { background: var(--success); color: #052611; }
@@ -185,10 +186,11 @@
       color: #0f172a;
       border: none;
       border-radius: 9px;
-      padding: 7px 10px;
+      padding: 8px 11px;
       font-weight: 700;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .mini-btn.secondary {
       background: var(--card-2);
@@ -255,6 +257,7 @@
       display: flex;
       gap: 6px;
       margin-top: 8px;
+      align-items: center;
     }
     .toast {
       position: fixed;
@@ -271,12 +274,11 @@
       z-index: 999;
       box-shadow: 0 8px 24px rgba(0,0,0,0.5);
     }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- واجهة الشركة والهوية -->
     <div class="hero">
       <div class="hero-top">
         <div>
@@ -291,7 +293,7 @@
           <span style="color:var(--muted);">السائق المسجل:</span>
           <strong id="activeDriverLabel" class="amber">لم يتم الدخول</strong>
         </div>
-        <button id="switchDriverBtn" class="mini-btn secondary" onclick="logoutDriver()">تبديل السائق</button>
+        <button type="button" id="switchDriverBtn" class="mini-btn secondary">تبديل السائق</button>
       </div>
     </div>
 
@@ -305,22 +307,21 @@
       <label>رقم الحفار أو المعدة (اختياري)</label>
       <input id="loginMachineInput" type="text" placeholder="مثال: حفار 300 أو فولفو" />
 
-      <button class="btn btn-primary" onclick="loginDriver()">دخول إلى حسابي</button>
+      <button type="button" id="driverLoginBtn" class="btn btn-primary">دخول إلى حسابي</button>
     </div>
 
-    <!-- المحتوى الرئيسي بعد تسجيل دخول السائق أو فتح الإدارة -->
+    <!-- المحتوى الرئيسي -->
     <div id="mainWorkspace" class="hidden">
-      <!-- القوائم المستقلة (كل قسم لوحده) -->
-      <div class="tabs">
-        <button class="tab-btn active" onclick="showSection('account', this)">حسابي</button>
-        <button class="tab-btn" onclick="showSection('money', this)">الفلوس</button>
-        <button class="tab-btn" onclick="showSection('overtime', this)">الساعات الإضافية</button>
-        <button class="tab-btn" onclick="showSection('leave', this)">الإجازة</button>
-        <button class="tab-btn" onclick="showSection('alarm', this)">المنبه والأذكار</button>
-        <button class="tab-btn" onclick="showSection('admin', this)">الإدارة</button>
+      <div id="sectionTabs" class="tabs">
+        <button type="button" class="tab-btn active" data-section="account">حسابي</button>
+        <button type="button" class="tab-btn" data-section="money">الفلوس</button>
+        <button type="button" class="tab-btn" data-section="overtime">الساعات الإضافية</button>
+        <button type="button" class="tab-btn" data-section="leave">الإجازة</button>
+        <button type="button" class="tab-btn" data-section="alarm">المنبه والأذكار</button>
+        <button type="button" class="tab-btn" data-section="admin">الإدارة</button>
       </div>
 
-      <!-- قسم 1: حسابي -->
+      <!-- 1. حسابي -->
       <div id="sec-account">
         <div class="card">
           <h2>ملخص الحساب والرصيد</h2>
@@ -352,7 +353,7 @@
         </div>
       </div>
 
-      <!-- قسم 2: الفلوس (تسجيل الفلوس اللي وصلت + طلب سلفة) -->
+      <!-- 2. الفلوس -->
       <div id="sec-money" class="hidden">
         <div class="card">
           <h2>تسجيل الفلوس اللي وصلتلي</h2>
@@ -362,7 +363,7 @@
           <label>طريقة الاستلام أو ملاحظة</label>
           <input id="selfPaidNote" type="text" placeholder="مثال: كاش موقع الفيروز / إنستا باي" />
 
-          <button class="btn btn-success" onclick="recordSelfPayment()">إضافة الفلوس اللي وصلتني</button>
+          <button type="button" id="recordPaidBtn" class="btn btn-success">إضافة الفلوس اللي وصلتني</button>
         </div>
 
         <div class="card">
@@ -373,12 +374,12 @@
           <label>السبب</label>
           <input id="reqMoneyReason" type="text" placeholder="مثال: مصاريف طريق أو التزامات" />
 
-          <button class="btn btn-primary" onclick="sendMoneyRequest()">إرسال طلب الفلوس للإدارة</button>
+          <button type="button" id="sendMoneyReqBtn" class="btn btn-primary">إرسال طلب الفلوس للإدارة</button>
           <div id="myMoneyRequests" style="margin-top:10px;"></div>
         </div>
       </div>
 
-      <!-- قسم 3: الساعات الإضافية (تسجيل الساعات الإضافية اللي اشتغلها السائق) -->
+      <!-- 3. الساعات الإضافية -->
       <div id="sec-overtime" class="hidden">
         <div class="card">
           <h2>تسجيل الساعات الإضافية اللي اشتغلتها</h2>
@@ -399,7 +400,7 @@
           <label>تفاصيل الشغل / الموقع</label>
           <input id="selfOtNote" type="text" placeholder="مثال: وردية إضافية حفر بعد المواعيد" />
 
-          <button class="btn btn-primary" onclick="recordSelfOvertime()">تسجيل الساعات الإضافية</button>
+          <button type="button" id="recordOtBtn" class="btn btn-primary">تسجيل الساعات الإضافية</button>
         </div>
 
         <div class="card">
@@ -408,7 +409,7 @@
         </div>
       </div>
 
-      <!-- قسم 4: الإجازة -->
+      <!-- 4. الإجازة -->
       <div id="sec-leave" class="hidden">
         <div class="card">
           <h2>تقديم طلب إجازة</h2>
@@ -421,7 +422,7 @@
           <label>السبب</label>
           <input id="leaveReasonInput" type="text" placeholder="مثال: إجازة دورية / ظرف خاص" />
 
-          <button class="btn btn-primary" onclick="sendLeaveRequest()">إرسال طلب الإجازة</button>
+          <button type="button" id="sendLeaveReqBtn" class="btn btn-primary">إرسال طلب الإجازة</button>
         </div>
 
         <div class="card">
@@ -430,24 +431,24 @@
         </div>
       </div>
 
-      <!-- قسم 5: المنبه وأذكار الصباح -->
+      <!-- 5. المنبه والأذكار -->
       <div id="sec-alarm" class="hidden">
         <div class="card">
           <h2>🌅 أذكار الصباح ودعاء الطريق</h2>
           <div class="dua-box">
             <div id="duaText">
-              "اللهم إني أسألك خير هذا اليوم فتحه ونصره ونوره وبركته وهداه، اللهم بارك لنا في رزقنا واحفظنا في طريقنا وعملنا وردنا سالمين غانمين."
+              أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. اللهم إني أسألك خير هذا اليوم فتحه ونصره ونوره وبركته وهداه، اللهم بارك لنا في رزقنا واحفظنا في طريقنا وعملنا وردنا سالمين غانمين.
             </div>
             <div class="action-row">
               <select id="reciterSelect" style="flex:1; margin-bottom:0; padding:8px; font-size:0.78rem;">
-                <option value="alafasy">الشيخ مشاري العفاسي</option>
-                <option value="muaiqly">الشيخ ماهر المعيقلي</option>
-                <option value="tts">قراءة صوتية فورية</option>
+                <option value="tts">قراءة صوتية فورية (تعمل فوراً)</option>
+                <option value="alafasy">الشيخ مشاري العفاسي (أذكار الصباح)</option>
+                <option value="muaiqly">الشيخ ماهر المعيقلي (أذكار وأدعية)</option>
               </select>
-              <button class="mini-btn" onclick="playAzkar()">▶ استماع</button>
-              <button class="mini-btn secondary" onclick="stopAzkar()">⏹</button>
+              <button type="button" id="playAzkarBtn" class="mini-btn">▶ استماع</button>
+              <button type="button" id="stopAzkarBtn" class="mini-btn secondary">⏹</button>
             </div>
-            <div id="audioStatus" class="item-sub">اختر القارئ واضغط استماع قبل التحرك</div>
+            <div id="audioStatus" class="item-sub">اضغط استماع لتشغيل الأذكار</div>
             <audio id="azkarPlayer" preload="none"></audio>
           </div>
         </div>
@@ -463,13 +464,13 @@
           <label>وقت المنبه</label>
           <input id="alarmTimeInput" type="time" />
 
-          <button class="btn btn-primary" onclick="addAlarmItem()">إضافة المنبه</button>
-          <button class="btn btn-outline" onclick="testAlarmBeep()">🔊 تجربة صوت المنبه</button>
+          <button type="button" id="addAlarmBtn" class="btn btn-primary">إضافة المنبه</button>
+          <button type="button" id="testAlarmBtn" class="btn btn-outline">🔊 تجربة صوت المنبه</button>
           <div id="alarmsList" style="margin-top:8px;"></div>
         </div>
       </div>
 
-      <!-- قسم 6: الإدارة -->
+      <!-- 6. الإدارة -->
       <div id="sec-admin" class="hidden">
         <div id="adminLoginCard" class="card">
           <h2>🔐 دخول حساب الإدارة</h2>
@@ -479,7 +480,7 @@
           <label>الرقم السري</label>
           <input id="adminPinInput" type="password" inputmode="numeric" placeholder="123489" />
 
-          <button class="btn btn-primary" onclick="loginAdmin()">دخول الإدارة</button>
+          <button type="button" id="adminLoginBtn" class="btn btn-primary">دخول الإدارة</button>
         </div>
 
         <div id="adminPanelCard" class="hidden">
@@ -497,15 +498,15 @@
             <label>سعر الساعة الإضافية (جنيه / ساعة)</label>
             <input id="otRateInput" type="number" />
 
-            <button class="btn btn-primary" onclick="saveAdminRates()">حفظ الأسعار</button>
+            <button type="button" id="saveRatesBtn" class="btn btn-primary">حفظ الأسعار</button>
           </div>
 
           <div class="card">
             <h2>إضافة سائق حفار جديد</h2>
             <label>اسم السائق</label>
             <input id="newDriverNameInput" type="text" placeholder="مثال: كابتن / وليد حفار" />
-            <button class="btn btn-primary" onclick="createDriverAccount()">إضافة حساب سائق</button>
-            <button class="btn btn-outline" onclick="logoutAdmin()">خروج من الإدارة</button>
+            <button type="button" id="createDriverBtn" class="btn btn-primary">إضافة حساب سائق</button>
+            <button type="button" id="adminLogoutBtn" class="btn btn-outline">خروج من الإدارة</button>
           </div>
         </div>
       </div>
@@ -529,7 +530,7 @@
       }
     };
 
-    let state = JSON.parse(localStorage.getItem("shorouk_excavator_v1")) || {
+    let state = JSON.parse(localStorage.getItem("shorouk_excavator_v2")) || {
       dayRate: 700,
       overtimeRate: 90,
       currentDriverId: null,
@@ -550,4 +551,604 @@
       ],
       moneyRequests: [],
       leaveRequests: [],
-      alarms:
+      alarms: [
+        { id: "al_1", title: "وردية الصباح وأذكار الطريق", time: "06:00", enabled: true, lastTriggered: "" }
+      ]
+    };
+
+    function saveState() {
+      localStorage.setItem("shorouk_excavator_v2", JSON.stringify(state));
+    }
+
+    function normalizeDigits(str) {
+      const map = { "٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9" };
+      return String(str || "").replace(/[٠-٩]/g, d => map[d]).replace(/\s+/g, "").trim();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function refreshDatalist() {
+      const dl = document.getElementById("driversDatalist");
+      dl.innerHTML = "";
+      state.drivers.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d.name;
+        dl.appendChild(opt);
+      });
+    }
+
+    function getDriver() {
+      return state.drivers.find(d => d.id === state.currentDriverId) || state.drivers[0];
+    }
+
+    function loginDriver() {
+      const rawName = document.getElementById("loginDriverNameInput").value.trim();
+      const machine = document.getElementById("loginMachineInput").value.trim() || "حفار";
+
+      if (!rawName) {
+        showToast("اكتب اسمك أولاً للدخول");
+        return;
+      }
+
+      let found = state.drivers.find(d => d.name.trim() === rawName);
+      if (!found) {
+        found = {
+          id: "d_" + Date.now(),
+          name: rawName,
+          machine,
+          workDays: 1,
+          otHours: 0,
+          paid: 0,
+          logs: [
+            { kind: "work", title: "يومية شغل (1 يوم)", sub: machine, amount: `+${state.dayRate} ج` }
+          ]
+        };
+        state.drivers.push(found);
+      } else if (machine) {
+        found.machine = machine;
+      }
+
+      state.currentDriverId = found.id;
+      saveState();
+      syncSessionUI();
+      renderAll();
+      showToast(`أهلاً بك يا ${found.name}`);
+    }
+
+    function logoutDriver() {
+      state.currentDriverId = null;
+      saveState();
+      syncSessionUI();
+    }
+
+    function syncSessionUI() {
+      const loginCard = document.getElementById("driverLoginCard");
+      const workspace = document.getElementById("mainWorkspace");
+      const label = document.getElementById("activeDriverLabel");
+
+      if (state.currentDriverId) {
+        const d = getDriver();
+        label.textContent = `${d.name} (${d.machine})`;
+        loginCard.classList.add("hidden");
+        workspace.classList.remove("hidden");
+      } else {
+        label.textContent = "لم يتم الدخول";
+        loginCard.classList.remove("hidden");
+        workspace.classList.add("hidden");
+      }
+      refreshDatalist();
+    }
+
+    function showSection(sec) {
+      ["account", "money", "overtime", "leave", "alarm", "admin"].forEach(id => {
+        const el = document.getElementById("sec-" + id);
+        if (el) el.classList.toggle("hidden", id !== sec);
+      });
+      document.querySelectorAll("#sectionTabs .tab-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-section") === sec);
+      });
+      renderAll();
+    }
+
+    function calcTotals(d) {
+      const earned = (d.workDays * state.dayRate) + (d.otHours * state.overtimeRate);
+      const balance = earned - d.paid;
+      return { earned, balance };
+    }
+
+    function renderAccount() {
+      const d = getDriver();
+      const { earned, balance } = calcTotals(d);
+
+      document.getElementById("accEarned").textContent = earned.toLocaleString() + " ج";
+      document.getElementById("accPaid").textContent = d.paid.toLocaleString() + " ج";
+      document.getElementById("accBalance").textContent = balance.toLocaleString() + " ج";
+      document.getElementById("accSummaryLine").textContent =
+        `أيام الشغل: ${d.workDays} (اليومية ${state.dayRate} ج) • الساعات الإضافية: ${d.otHours} (الساعة ${state.overtimeRate} ج)`;
+
+      const list = document.getElementById("accLogs");
+      list.innerHTML = d.logs.length ? "" : `<div class="item-sub">لا توجد حركات بعد</div>`;
+      d.logs.slice().reverse().forEach(item => {
+        const div = document.createElement("div");
+        div.className = "item-box";
+        div.innerHTML = `
+          <div class="item-top"><strong>${item.title}</strong><strong>${item.amount}</strong></div>
+          <div class="item-sub">${item.sub}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function recordSelfPayment() {
+      const d = getDriver();
+      const amt = Number(document.getElementById("selfPaidAmount").value);
+      const note = document.getElementById("selfPaidNote").value.trim() || "تسجيل بواسطة السائق";
+      if (!amt || amt <= 0) {
+        showToast("اكتب المبلغ اللي وصلك");
+        return;
+      }
+      d.paid += amt;
+      d.logs.push({ kind: "paid", title: "فلوس وصلتني", sub: note, amount: `-${amt} ج` });
+      document.getElementById("selfPaidAmount").value = "";
+      document.getElementById("selfPaidNote").value = "";
+      saveState();
+      renderAll();
+      showToast(`تم تسجيل ${amt} ج ضمن الفلوس اللي وصلتك`);
+    }
+
+    function sendMoneyRequest() {
+      const d = getDriver();
+      const amt = Number(document.getElementById("reqMoneyAmount").value);
+      const reason = document.getElementById("reqMoneyReason").value.trim() || "طلب سلفة";
+      if (!amt || amt <= 0) {
+        showToast("اكتب المبلغ المطلوب");
+        return;
+      }
+      state.moneyRequests.push({
+        id: "mr_" + Date.now(),
+        driverId: d.id,
+        driverName: d.name,
+        amount: amt,
+        reason,
+        status: "pending",
+        date: new Date().toLocaleDateString("ar-EG")
+      });
+      document.getElementById("reqMoneyAmount").value = "";
+      document.getElementById("reqMoneyReason").value = "";
+      saveState();
+      renderMoneySection();
+      renderAdminPanel();
+      showToast("تم إرسال طلب الفلوس للإدارة");
+    }
+
+    function badgeHtml(status) {
+      if (status === "approved") return `<span class="status-pill approved">موافق عليه</span>`;
+      if (status === "rejected") return `<span class="status-pill rejected">مرفوض</span>`;
+      return `<span class="status-pill pending">قيد المراجعة</span>`;
+    }
+
+    function renderMoneySection() {
+      const d = getDriver();
+      const box = document.getElementById("myMoneyRequests");
+      const mine = state.moneyRequests.filter(r => r.driverId === d.id).slice().reverse();
+      box.innerHTML = mine.length ? "" : `<div class="item-sub">لا توجد طلبات فلوس مقدمة</div>`;
+      mine.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "item-box";
+        div.innerHTML = `
+          <div class="item-top"><strong>${r.amount.toLocaleString()} ج</strong>${badgeHtml(r.status)}</div>
+          <div class="item-sub">${r.reason} — ${r.date}</div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function recordSelfOvertime() {
+      const d = getDriver();
+      const hrs = Number(document.getElementById("selfOtHours").value);
+      const note = document.getElementById("selfOtNote").value.trim() || "ساعات إضافية مسجلة بواسطة السائق";
+      if (!hrs || hrs <= 0) {
+        showToast("اكتب عدد الساعات الإضافية");
+        return;
+      }
+      const val = Math.round(hrs * state.overtimeRate);
+      d.otHours += hrs;
+      d.logs.push({
+        kind: "ot",
+        title: `ساعات إضافية (${hrs} ساعة)`,
+        sub: note,
+        amount: `+${val} ج`
+      });
+      document.getElementById("selfOtHours").value = "";
+      document.getElementById("selfOtNote").value = "";
+      saveState();
+      renderAll();
+      showToast(`تم تسجيل ${hrs} ساعة إضافية (+${val} ج)`);
+    }
+
+    function renderOvertimeSection() {
+      const d = getDriver();
+      const otVal = Math.round(d.otHours * state.overtimeRate);
+      document.getElementById("otTotalHours").textContent = `${d.otHours} ساعة`;
+      document.getElementById("otTotalValue").textContent = `${otVal.toLocaleString()} ج`;
+
+      const list = document.getElementById("otHistoryList");
+      const otItems = d.logs.filter(l => l.kind === "ot").slice().reverse();
+      list.innerHTML = otItems.length ? "" : `<div class="item-sub">لا توجد ساعات إضافية مسجلة</div>`;
+      otItems.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "item-box";
+        div.innerHTML = `
+          <div class="item-top"><strong>${item.title}</strong><strong class="amber">${item.amount}</strong></div>
+          <div class="item-sub">${item.sub}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function sendLeaveRequest() {
+      const d = getDriver();
+      const start = document.getElementById("leaveStartInput").value || new Date().toISOString().slice(0, 10);
+      const days = Number(document.getElementById("leaveDaysInput").value) || 1;
+      const reason = document.getElementById("leaveReasonInput").value.trim() || "طلب إجازة";
+
+      state.leaveRequests.push({
+        id: "lr_" + Date.now(),
+        driverId: d.id,
+        driverName: d.name,
+        start,
+        days,
+        reason,
+        status: "pending"
+      });
+      document.getElementById("leaveDaysInput").value = "";
+      document.getElementById("leaveReasonInput").value = "";
+      saveState();
+      renderLeaveSection();
+      renderAdminPanel();
+      showToast("تم إرسال طلب الإجازة");
+    }
+
+    function renderLeaveSection() {
+      const d = getDriver();
+      const box = document.getElementById("myLeaveRequests");
+      const mine = state.leaveRequests.filter(r => r.driverId === d.id).slice().reverse();
+      box.innerHTML = mine.length ? "" : `<div class="item-sub">لا توجد طلبات إجازة</div>`;
+      mine.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "item-box";
+        div.innerHTML = `
+          <div class="item-top"><strong>إجازة ${r.days} يوم</strong>${badgeHtml(r.status)}</div>
+          <div class="item-sub">من ${r.start} — ${r.reason}</div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function playBeep(sec = 1.2) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + sec);
+      } catch (e) {}
+    }
+
+    function testAlarmBeep() {
+      playBeep(0.9);
+      showToast("تم تشغيل صوت المنبه");
+    }
+
+    function addAlarmItem() {
+      const title = document.getElementById("alarmTitleInput").value.trim() || "منبه الشغل";
+      const time = document.getElementById("alarmTimeInput").value;
+      if (!time) {
+        showToast("اختر وقت المنبه أولاً");
+        return;
+      }
+      state.alarms.push({
+        id: "al_" + Date.now(),
+        title,
+        time,
+        enabled: true,
+        lastTriggered: ""
+      });
+      document.getElementById("alarmTitleInput").value = "";
+      saveState();
+      renderAlarmsSection();
+      showToast("تم إضافة المنبه");
+    }
+
+    function toggleAlarmItem(id) {
+      const a = state.alarms.find(x => x.id === id);
+      if (a) {
+        a.enabled = !a.enabled;
+        saveState();
+        renderAlarmsSection();
+      }
+    }
+
+    function removeAlarmItem(id) {
+      state.alarms = state.alarms.filter(x => x.id !== id);
+      saveState();
+      renderAlarmsSection();
+      showToast("تم حذف المنبه");
+    }
+
+    function renderAlarmsSection() {
+      const list = document.getElementById("alarmsList");
+      list.innerHTML = state.alarms.length ? "" : `<div class="item-sub">لا توجد منبهات</div>`;
+      state.alarms.forEach(a => {
+        const div = document.createElement("div");
+        div.className = "item-box";
+        div.innerHTML = `
+          <div class="item-top">
+            <strong>⏰ ${a.time} — ${a.title}</strong>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="mini-btn ${a.enabled ? "" : "secondary"}" onclick="toggleAlarmItem('${a.id}')">${a.enabled ? "مفعل" : "موقوف"}</button>
+              <button type="button" class="mini-btn secondary" onclick="removeAlarmItem('${a.id}')">حذف</button>
+            </div>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    setInterval(() => {
+      const now = new Date();
+      const clockEl = document.getElementById("liveClock");
+      if (clockEl) clockEl.textContent = now.toLocaleTimeString("ar-EG");
+
+      const hm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const key = `${now.toDateString()}_${hm}`;
+      state.alarms.forEach(a => {
+        if (a.enabled && a.time === hm && a.lastTriggered !== key) {
+          a.lastTriggered = key;
+          saveState();
+          playBeep(2.0);
+          showToast(`⏰ حان وقت المنبه: ${a.title}`);
+        }
+      });
+    }, 1000);
+
+    function loginAdmin() {
+      const phone = normalizeDigits(document.getElementById("adminPhoneInput").value);
+      const pin = normalizeDigits(document.getElementById("adminPinInput").value);
+      if (phone !== ADMIN_PHONE) {
+        showToast("رقم الإدارة غلط، اكتب 01098826286");
+        return;
+      }
+      if (pin !== ADMIN_PIN) {
+        showToast("الرقم السري غلط، اكتب 123489");
+        return;
+      }
+      document.getElementById("adminLoginCard").classList.add("hidden");
+      document.getElementById("adminPanelCard").classList.remove("hidden");
+      document.getElementById("dayRateInput").value = state.dayRate;
+      document.getElementById("otRateInput").value = state.overtimeRate;
+      renderAdminPanel();
+      showToast("تم فتح حساب الإدارة");
+    }
+
+    function logoutAdmin() {
+      document.getElementById("adminLoginCard").classList.remove("hidden");
+      document.getElementById("adminPanelCard").classList.add("hidden");
+      document.getElementById("adminPhoneInput").value = "";
+      document.getElementById("adminPinInput").value = "";
+    }
+
+    function decideMoney(id, ok) {
+      const req = state.moneyRequests.find(r => r.id === id);
+      if (!req || req.status !== "pending") return;
+      req.status = ok ? "approved" : "rejected";
+      if (ok) {
+        const d = state.drivers.find(x => x.id === req.driverId);
+        if (d) {
+          d.paid += req.amount;
+          d.logs.push({ kind: "paid", title: "صرف سلفة معتمدة", sub: req.reason, amount: `-${req.amount} ج` });
+        }
+      }
+      saveState();
+      renderAdminPanel();
+      renderAll();
+      showToast(ok ? "تمت الموافقة على الفلوس" : "تم رفض الطلب");
+    }
+
+    function decideLeave(id, ok) {
+      const req = state.leaveRequests.find(r => r.id === id);
+      if (!req || req.status !== "pending") return;
+      req.status = ok ? "approved" : "rejected";
+      if (ok) {
+        const d = state.drivers.find(x => x.id === req.driverId);
+        if (d) {
+          d.logs.push({ kind: "leave", title: `إجازة معتمدة (${req.days} يوم)`, sub: req.reason, amount: "إجازة" });
+        }
+      }
+      saveState();
+      renderAdminPanel();
+      renderAll();
+      showToast(ok ? "تمت الموافقة على الإجازة" : "تم رفض الإجازة");
+    }
+
+    function renderAdminPanel() {
+      const mBox = document.getElementById("adminMoneyList");
+      const lBox = document.getElementById("adminLeaveList");
+      const pendingM = state.moneyRequests.filter(r => r.status === "pending");
+      const pendingL = state.leaveRequests.filter(r => r.status === "pending");
+
+      mBox.innerHTML = `<div class="item-sub" style="margin-bottom:6px;">طلبات الفلوس (${pendingM.length}):</div>`;
+      if (!pendingM.length) mBox.innerHTML += `<div class="item-box item-sub">لا توجد طلبات فلوس معلقة</div>`;
+      pendingM.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "item-box";
+        div.innerHTML = `
+          <div><strong>${r.driverName}</strong> — <span class="amber">${r.amount} ج</span></div>
+          <div class="item-sub">${r.reason}</div>
+          <div class="action-row">
+            <button type="button" class="btn btn-success" style="margin-bottom:0;" onclick="decideMoney('${r.id}', true)">موافقة</button>
+            <button type="button" class="btn btn-danger" style="margin-bottom:0;" onclick="decideMoney('${r.id}', false)">رفض</button>
+          </div>
+        `;
+        mBox.appendChild(div);
+      });
+
+      lBox.innerHTML = `<div class="item-sub" style="margin-top:10px; margin-bottom:6px;">طلبات الإجازة (${pendingL.length}):</div>`;
+      if (!pendingL.length) lBox.innerHTML += `<div class="item-box item-sub">لا توجد طلبات إجازة معلقة</div>`;
+      pendingL.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "item-box";
+        div.innerHTML = `
+          <div><strong>${r.driverName}</strong> — <span class="info">${r.days} يوم</span></div>
+          <div class="item-sub">من ${r.start} — ${r.reason}</div>
+          <div class="action-row">
+            <button type="button" class="btn btn-success" style="margin-bottom:0;" onclick="decideLeave('${r.id}', true)">موافقة</button>
+            <button type="button" class="btn btn-danger" style="margin-bottom:0;" onclick="decideLeave('${r.id}', false)">رفض</button>
+          </div>
+        `;
+        lBox.appendChild(div);
+      });
+    }
+
+    function saveAdminRates() {
+      const dayR = Number(document.getElementById("dayRateInput").value);
+      const otR = Number(document.getElementById("otRateInput").value);
+      if (dayR > 0) state.dayRate = dayR;
+      if (otR >= 0) state.overtimeRate = otR;
+      saveState();
+      renderAll();
+      showToast("تم تحديث الأسعار والساعة الإضافية");
+    }
+
+    function createDriverAccount() {
+      const name = document.getElementById("newDriverNameInput").value.trim();
+      if (!name) {
+        showToast("اكتب اسم السائق");
+        return;
+      }
+      const newD = {
+        id: "d_" + Date.now(),
+        name,
+        machine: "حفار",
+        workDays: 0,
+        otHours: 0,
+        paid: 0,
+        logs: []
+      };
+      state.drivers.push(newD);
+      state.currentDriverId = newD.id;
+      document.getElementById("newDriverNameInput").value = "";
+      saveState();
+      syncSessionUI();
+      renderAll();
+      showToast("تم إضافة السائق والدخول لحسابه");
+    }
+
+    function speakTextFallback(text, statusEl) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "ar-SA";
+        utter.rate = 0.92;
+        statusEl.textContent = "جاري قراءة الأذكار صوتياً...";
+        utter.onend = () => { statusEl.textContent = "تمت قراءة الأذكار"; };
+        utter.onerror = () => {
+          playBeep(0.8);
+          statusEl.textContent = "تم تشغيل التنبيه الصوتي";
+        };
+        window.speechSynthesis.speak(utter);
+      } else {
+        playBeep(0.8);
+        statusEl.textContent = "تم تشغيل التنبيه الصوتي";
+      }
+    }
+
+    function playAzkar() {
+      const mode = document.getElementById("reciterSelect").value;
+      const player = document.getElementById("azkarPlayer");
+      const status = document.getElementById("audioStatus");
+      const text = document.getElementById("duaText").textContent.trim();
+
+      stopAzkar(true);
+
+      if (mode === "tts") {
+        speakTextFallback(text, status);
+        return;
+      }
+
+      const chosen = AUDIO_STREAMS[mode];
+      status.textContent = `جاري تحميل الأذكار بصوت ${chosen.label}...`;
+      player.src = chosen.url;
+      player.play().then(() => {
+        status.textContent = `جاري التشغيل بصوت ${chosen.label}`;
+      }).catch(() => {
+        speakTextFallback(text, status);
+      });
+    }
+
+    function stopAzkar(silent = false) {
+      const player = document.getElementById("azkarPlayer");
+      const status = document.getElementById("audioStatus");
+      try {
+        player.pause();
+        player.currentTime = 0;
+      } catch (e) {}
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      if (!silent) status.textContent = "تم إيقاف التشغيل";
+    }
+
+    function bindAllButtons() {
+      document.getElementById("driverLoginBtn").addEventListener("click", loginDriver);
+      document.getElementById("switchDriverBtn").addEventListener("click", logoutDriver);
+
+      document.querySelectorAll("#sectionTabs .tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sec = btn.getAttribute("data-section");
+          showSection(sec);
+        });
+      });
+
+      document.getElementById("recordPaidBtn").addEventListener("click", recordSelfPayment);
+      document.getElementById("sendMoneyReqBtn").addEventListener("click", sendMoneyRequest);
+      document.getElementById("recordOtBtn").addEventListener("click", recordSelfOvertime);
+      document.getElementById("sendLeaveReqBtn").addEventListener("click", sendLeaveRequest);
+
+      document.getElementById("playAzkarBtn").addEventListener("click", playAzkar);
+      document.getElementById("stopAzkarBtn").addEventListener("click", () => stopAzkar(false));
+      document.getElementById("addAlarmBtn").addEventListener("click", addAlarmItem);
+      document.getElementById("testAlarmBtn").addEventListener("click", testAlarmBeep);
+
+      document.getElementById("adminLoginBtn").addEventListener("click", loginAdmin);
+      document.getElementById("saveRatesBtn").addEventListener("click", saveAdminRates);
+      document.getElementById("createDriverBtn").addEventListener("click", createDriverAccount);
+      document.getElementById("adminLogoutBtn").addEventListener("click", logoutAdmin);
+    }
+
+    function renderAll() {
+      if (!state.currentDriverId) return;
+      renderAccount();
+      renderMoneySection();
+      renderOvertimeSection();
+      renderLeaveSection();
+      renderAlarmsSection();
+    }
+
+    bindAllButtons();
+    syncSessionUI();
+    renderAll();
+  </script>
+</body>
+</html>
